@@ -1,0 +1,10 @@
+Fichiers à supprimer du serveur ET du dépôt (code mort, dangereux ou contenant des données) :
+  Admins/admin_access.log          journal avec adresses IP, accessible par URL ; remplacé par la table admin_audit
+  Admins/old-dasboard.php          ancienne version du tableau de bord (113 Ko), probablement vulnérable
+  Admins/get_record.php            inutilisé et contrôle d'accès incohérent (remplacé par get_details.php)
+  Admins/config.php                second jeu d'identifiants MySQL en clair
+  config/process_form.php          code mort (inclut un fichier et redirige vers une page qui n'existent pas)
+  config/traitement_demande.php    code mort (aucun formulaire ne l'appelle) et affiche les erreurs SQL
+  Formulaire/cuisine/traitement_cuisine.php   code mort ; acceptait des dates fournies par le client
+Fichiers vides sans effet, remplacés par de vraies versions dans le kit :
+  Admins/admin_login.php, Admins/admin_logout.php

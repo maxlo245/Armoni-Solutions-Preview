@@ -1,0 +1,13 @@
+# .htaccess racine — Apache (OVH mutualisé)
+Options -Indexes
+
+RewriteEngine On
+# Forcer HTTPS (sans boucle derrière un proxy)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Fichiers qui ne doivent jamais être téléchargeables
+<FilesMatch "(^\.|\.(env|log|sql|md|bak|old|ini|zip)$)">
+    Require all denied
+</FilesMatch>

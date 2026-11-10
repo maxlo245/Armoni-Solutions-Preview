@@ -1,0 +1,35 @@
+KIT DE SECURISATION ET DE CONFORMITE RGPD — ARMONI SOLUTIONS
+=============================================================
+Les fichiers de ce kit remplacent ou complètent ceux du site, au même emplacement.
+Prérequis : PHP 8.0 ou plus (le code utilise str_contains, fn, constantes typées).
+
+AVANT TOUTE CHOSE (URGENT, indépendant du kit)
+  1. Les mots de passe MySQL figuraient en clair dans l'archive (config/database.php et
+     Admins/config.php). Considérez-les comme compromis : changez-les dans l'espace client OVH
+     MAINTENANT. Si le dépôt a été public, passez-le en privé et purgez l'historique Git.
+  2. Faites une sauvegarde complète (fichiers + base) avant de déployer.
+
+ORDRE DE DEPLOIEMENT
+  1. phpMyAdmin : exécuter sql/01_schema_securite.sql
+  2. Droits MySQL : si votre hébergement autorise CREATE USER, exécuter sql/02_droits_utilisateurs.sql
+     (après avoir remplacé les CHANGER_ME_*). Sinon (cas fréquent sur OVH mutualisé), utilisez le
+     même identifiant pour DB_WEB_* et DB_ADMIN_* dans l'étape 3 — voir le rapport, section 4.
+  3. Copier config/.env.example en "armoni.env" dans le dossier PARENT du site (hors web), le remplir.
+     À défaut, le copier en config/.env (protégé par config/.htaccess).
+  4. En LOCAL (PHP en ligne de commande) : php tools/create_admin.php
+     -> affiche la clé 2FA à scanner et un INSERT SQL à exécuter dans phpMyAdmin.
+  5. Téléverser les fichiers du kit (ne PAS téléverser sql/ ni LISEZMOI.txt).
+  6. Supprimer les fichiers listés dans SUPPRIMER.txt.
+  7. Planifier cron/purge_rgpd.php une fois par mois (d'abord sans --apply pour vérifier).
+
+TESTS DE RECETTE (à faire avant mise en ligne)
+  - Connexion admin : 5 mauvais mots de passe -> blocage 15 min ; bon mot de passe + mauvais code -> refus.
+  - Message de contact contenant  <img src=x onerror=alert(1)>  -> dans le dashboard il doit s'afficher
+    comme texte, sans exécuter de script.
+  - Envoi d'un formulaire sans case de consentement -> refusé.
+  - Ouvrir dashboard.php?action=delete&table=contacts&id=1 en étant connecté -> ne supprime rien.
+  - https://observatory.mozilla.org et https://securityheaders.com : vérifier les en-têtes.
+  - Vérifier que https://votre-site/config/.env, /Admins/admin_access.log, /includes/bootstrap.php
+    répondent 403 ou 404.
+
+REMARQUE : Legales/Charte-IA.php est un BROUILLON (noindex) à faire valider par l'entreprise.

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.armoni-solutions.fr/sitemap.xml
+# L'espace d'administration est protégé par authentification et par l'en-tête X-Robots-Tag: noindex.
+# On ne le liste volontairement pas ici : robots.txt est public et révélerait son emplacement.

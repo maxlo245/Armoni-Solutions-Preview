@@ -1,0 +1,6 @@
+# Interdit le téléchargement direct de journaux ou fichiers de travail dans /Admins
+<FilesMatch "\.(log|txt|bak|old|sql)$">
+    Require all denied
+</FilesMatch>
+# Option recommandée : limiter l'accès à des adresses IP connues (décommenter et adapter)
+# Require ip 203.0.113.10
