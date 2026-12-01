@@ -581,20 +581,58 @@ $services = [
                         <?php endforeach; ?>
                     </div>
                 </section>
-<!-- Section Extra Staff avec image à droite du titre -->
-<section id="staff" class="service-section" <?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? '' : 'hidden'; ?>>
+<!-- Section Extra Staff -->
+<section id="staff" class="service-section"
+    <?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? '' : 'hidden'; ?>>
+
     <div class="service-header">
         <div class="service-title-group">
+
+            <!-- Titre -->
             <div class="title-text">
-                <span class="service-icon"><?php echo $services[2]['icon']; ?></span>
+                <span class="service-icon">
+                    <?php echo $services[2]['icon']; ?>
+                </span>
                 <h2><?php echo htmlspecialchars($services[2]['title']); ?></h2>
             </div>
 
-            <!-- Image Extra Staff -->
-            <img src="images/Illustrations/64-646995_winners-chapel-hospitality-unit-hd-png-download.png" alt="Équipe Armoni Solutions — extra staff en salle et en cuisine" class="service-title-image">
+            <!-- Illustrations Extra Staff -->
+            <div class="staff-illustrations">
+
+                <!-- Équipe - Thème clair -->
+                <img
+                    src="images/Illustrations/64-646995_winners-chapel-hospitality-unit-hd-png-download.png"
+                    alt="Équipe Armoni Solutions"
+                    class="staff-image staff-team staff-light"
+                >
+
+                <!-- Équipe - Thème sombre -->
+                <img
+                    src="images/Illustrations/white_winners.png"
+                    alt="Équipe Armoni Solutions"
+                    class="staff-image staff-team staff-dark"
+                >
+
+                <!-- Engrenages - Thème clair -->
+                <img
+                    src="images/Illustrations/transparent-business-process-computer-icons-consultant-industry-black.png"
+                    alt="Organisation Extra Staff"
+                    class="staff-image staff-gears staff-light"
+                >
+
+                <!-- Engrenages - Thème sombre -->
+                <img
+                    src="images/Illustrations/png-transparent-business-process-computer-icons-consultant-industry-business-service-people-black-thumbnail.png"
+                    alt="Organisation Extra Staff"
+                    class="staff-image staff-gears staff-dark"
+                >
+
+            </div>
+
         </div>
     </div>
 
+    <!-- Description -->
     <p class="service-description">
         <?php echo $services[2]['description']; ?>
     </p>
