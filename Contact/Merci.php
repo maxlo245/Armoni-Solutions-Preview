@@ -40,6 +40,6 @@
         <h1>✅ Message envoyé !</h1>
         <p>Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.</p>
     </div>
-    <a href="../index.html" class="btn">Retour à l'accueil</a>
+    <a href="../index.php" class="btn">Retour à l'accueil</a>
 </body>
 </html>

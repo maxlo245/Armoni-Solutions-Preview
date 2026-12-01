@@ -1,13 +1,27 @@
-# .htaccess racine — Apache (OVH mutualisé)
+# .htaccess racine ? Apache (OVH mutualis?)
 Options -Indexes
-
 RewriteEngine On
-# Forcer HTTPS (sans boucle derrière un proxy)
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-# Fichiers qui ne doivent jamais être téléchargeables
-<FilesMatch "(^\.|\.(env|log|sql|md|bak|old|ini|zip)$)">
+RewriteRule (^|/)(\.(git|serena|playwright-mcp)|_backup_|_dev_artifacts|tools)(/|$) - [R=404,L]
+<FilesMatch "(?i)(^\.|\.(env(\..*)?|log|sql|md|bak|old|ini|zip|gz|tgz|tar|rar|7z|yml|yaml|pkl|pem|key|crt|phar|sqlite|db|swp|tmp)$)">
     Require all denied
 </FilesMatch>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+# --- Durcissement (ajout du 19/11/2026) -------------------------------
+# Dossiers techniques : inclus par PHP uniquement, jamais servis
+RedirectMatch 404 ^/(includes|config|sql|cron)(/|$)
+
+# Méthodes : seules GET/POST/HEAD sont nécessaires
+<IfModule mod_authz_core.c>
+    <LimitExcept GET POST HEAD>
+        Require all denied
+    </LimitExcept>
+</IfModule>

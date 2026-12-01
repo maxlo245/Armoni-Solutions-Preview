@@ -40,6 +40,6 @@
         <h1>❌ Une erreur est survenue</h1>
         <p>Désolé, une erreur technique s'est produite. Veuillez réessayer plus tard.</p>
     </div>
-    <a href="../index.html" class="btn">Retour à l'accueil</a>
+    <a href="../index.php" class="btn">Retour à l'accueil</a>
 </body>
 </html>

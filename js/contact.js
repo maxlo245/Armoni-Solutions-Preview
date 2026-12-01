@@ -345,7 +345,7 @@ class ContactForm {
                     <div class="notification-title">
                         ${type === 'success' ? 'Succès !' : 'Erreur !'}
                     </div>
-                    <div class="notification-message">${message}</div>
+                    <div class="notification-message"></div>
                 </div>
                 <button class="notification-close" aria-label="Fermer la notification">&times;</button>
             </div>

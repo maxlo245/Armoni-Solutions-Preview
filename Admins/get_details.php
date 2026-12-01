@@ -14,14 +14,19 @@ try {
     $pdo = (new Database())->getConnection('admin');
     if (!$pdo) { throw new RuntimeException('db'); }
 
-    $st = $pdo->prepare("SELECT * FROM `$table` WHERE id = ?");   // $table : clé de la liste blanche
+        $stCols = $pdo->prepare("SHOW COLUMNS FROM `$table`");
+    $stCols->execute();
+    $realCols = array_values(array_diff($stCols->fetchAll(PDO::FETCH_COLUMN),
+        ['csrf_token', 'password_hash', 'totp_secret']));   // jamais de secret dans la réponse
+    $colList = '`' . implode('`,`', $realCols) . '`';
+    $st = $pdo->prepare("SELECT $colList FROM `$table` WHERE id = ?");   // $table : clé de la liste blanche
     $st->execute([$id]);
     $row = $st->fetch();
     if (!$row) {
         http_response_code(404);
         exit(json_encode(['success' => false, 'error' => 'Entrée introuvable']));
     }
-    unset($row['csrf_token']);   // jeton de session stocké à tort en base : inutile et à ne pas exposer
+    unset($row['csrf_token'], $row['password_hash'], $row['totp_secret']);   // jeton de session stocké à tort en base : inutile et à ne pas exposer
     foreach ($row as $k => $v) {
         // Anciennes lignes enregistrées déjà encodées en HTML : on les décode ; l'échappement se fait à l'affichage (JS esc())
         if (is_string($v)) { $row[$k] = html_entity_decode($v, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }

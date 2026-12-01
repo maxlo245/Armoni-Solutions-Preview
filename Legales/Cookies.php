@@ -139,6 +139,58 @@ $currentPage = 'cookies';
             transform: translateY(-2px);
         }
 
+        .legal-cookie-table-wrap {
+            max-width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .legal-cookie-table {
+            width: 100%;
+            min-width: 720px;
+            table-layout: fixed;
+            border-collapse: collapse;
+            color: var(--text-light);
+        }
+
+        .legal-cookie-table th,
+        .legal-cookie-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .legal-cookie-table th {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+            font-weight: 600;
+        }
+
+        .legal-cookie-table th:nth-child(1) { width: 15%; }
+        .legal-cookie-table th:nth-child(2) { width: 43%; }
+        .legal-cookie-table th:nth-child(3) { width: 20%; }
+        .legal-cookie-table th:nth-child(4) { width: 22%; }
+
+        .legal-cookie-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .legal-cookie-table-wrap:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        .cookie-table-hint {
+            display: none;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
         @media (max-width: 768px) {
             .legal-hero {
                 padding: 100px 0 40px;
@@ -156,6 +208,10 @@ $currentPage = 'cookies';
             .legal-section h2 {
                 font-size: 1.5rem;
             }
+
+            .cookie-table-hint {
+                display: block;
+            }
         }
     </style>
 
@@ -167,7 +223,7 @@ $currentPage = 'cookies';
 <header class="header">
     <div class="container">
         <div class="header-content">
-            <a href="../index.php" class="logo" onclick="scrollToTop()">
+            <a href="../index.php" class="logo">
                 <img src="../images/svg/logo-armoni.svg" alt="Armoni Logo">
             </a>
 
@@ -177,18 +233,18 @@ $currentPage = 'cookies';
 
             <!-- Navigation Desktop -->
   <nav class="nav desktop-nav">
-    <a href="../index.php" class="nav-link" onclick="scrollToTop()">Accueil</a>
-    <a href="../index.php#traiteur" class="nav-link">Traiteur</a>
-    <a href="../index.php#consulting" class="nav-link">Consulting</a>
+    <a href="../index.php" class="nav-link">Accueil</a>
+    <a href="../Traiteur.php" class="nav-link">Traiteur</a>
+    <a href="../Consulting.php" class="nav-link">Consulting</a>
     
     <!-- Dropdown Menu Multi-level -->
     <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle">
+        <a href="../Extra-Staff.php" class="nav-dropdown-toggle">
             <span>Extra Staff</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-        </button>
+        </a>
         
         <div class="nav-dropdown-menu">
             <div class="dropdown-header">
@@ -384,10 +440,11 @@ $currentPage = 'cookies';
         </div>
         
         <nav class="mobile-nav">
-            <a href="../index.php" onclick="scrollToTop()">Accueil</a>
-            <a href="../Contact/contact.php" onclick="scrollToTop()">Contact</a>
-            <a href="../index.php#traiteur">Traiteur</a>
-            <a href="../index.php#consulting">Consulting</a>
+            <a href="../index.php">Accueil</a>
+            <a href="../Contact/contact.php">Contact</a>
+            <a href="../Traiteur.php">Traiteur</a>
+            <a href="../Consulting.php">Consulting</a>
+            <a href="../Extra-Staff.php">Extra Staff</a>
 
          
         </nav>
@@ -419,9 +476,10 @@ $currentPage = 'cookies';
             <section class="legal-section" id="utilises">
                 <h2>Cookies utilisés sur ce site</h2>
                 <p>Le site Armoni Solutions n’utilise <strong>qu’un seul cookie, strictement nécessaire</strong> à son fonctionnement :</p>
-                <div style="overflow-x:auto">
-                <table class="legal-table" style="width:100%;border-collapse:collapse">
-                    <thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th><th>Consentement</th></tr></thead>
+                <div class="legal-cookie-table-wrap" role="region" aria-label="Tableau des cookies utilisés" tabindex="0">
+                <table class="legal-cookie-table">
+                    <caption class="sr-only">Détail du cookie de session utilisé par Armoni Solutions</caption>
+                    <thead><tr><th scope="col">Nom</th><th scope="col">Finalité</th><th scope="col">Durée</th><th scope="col">Consentement</th></tr></thead>
                     <tbody>
                         <tr>
                             <td><code>ARMONISESSID</code></td>
@@ -432,6 +490,7 @@ $currentPage = 'cookies';
                     </tbody>
                 </table>
                 </div>
+                <p class="cookie-table-hint">Sur mobile, faites défiler le tableau horizontalement pour lire toutes les colonnes.</p>
             </section>
 
             <section class="legal-section" id="non-utilises">
@@ -476,14 +535,13 @@ $currentPage = 'cookies';
             <div class="footer-grid">
                 <div class="footer-brand">
                     <h3>Armoni Solutions</h3>
-                    <p>Votre partenaire pour des événements et prestations culinaires depuis 2010.</p>
                 </div>
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul class="footer-links">
-                        <li><a href="../../index.php#traiteur">Traiteur</a></li>
-                        <li><a href="../../index.php#consulting">Consulting</a></li>
-                        <li><a href="../../index.php#staff">Extra Staff</a></li>
+                        <li><a href="../Traiteur.php">Traiteur</a></li>
+                        <li><a href="../Consulting.php">Consulting</a></li>
+                        <li><a href="../Extra-Staff.php">Extra Staff</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">

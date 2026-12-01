@@ -185,6 +185,11 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Fonction pour ouvrir/fermer le menu
         const toggleMobileMenu = (open) => {
+            // Accessibilité : l'état du bouton doit suivre l'ouverture réelle
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            mobileMenuBtn.setAttribute('aria-label', open
+                ? 'Fermer le menu de navigation'
+                : 'Ouvrir le menu de navigation');
             if (open) {
                 mobileNavOverlay.style.display = 'block';
                 mobileNav.style.display = 'flex';
@@ -305,6 +310,10 @@ function initClickableCards() {
             
             // Animation de clic
             this.style.transform = 'scale(0.98)';
+            // Le titre de la modale reprend celui de la carte (reste synchronisé)
+            const titre = this.querySelector('.pdf-card-title');
+            const cible = document.getElementById('pdfTitle');
+            if (titre && cible) { cible.textContent = titre.textContent.trim(); }
             setTimeout(() => {
                 this.style.transform = '';
                 openPdfModal(this.dataset.pdf);

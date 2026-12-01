@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/* Acces direct interdit : ce fichier est fait pour etre inclus par une page. */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
 /**
  * includes/totp.php — Double authentification TOTP (RFC 6238), sans dépendance.
  * Compatible Google Authenticator, Microsoft Authenticator, Authy, FreeOTP, 2FAS, etc.

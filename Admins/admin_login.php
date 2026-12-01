@@ -85,6 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['admin_2fa_ok']    = true;
                 $_SESSION['admin_login_at']  = time();
                 $_SESSION['admin_last_seen'] = time();
+                $_SESSION['admin_fp']        = admin_fingerprint();   // lie la session au navigateur + IP
+                $_SESSION['admin_checked_at'] = time();
                 audit_log($pdo, 'connexion');
                 header('Location: dashboard.php'); exit;
             }
@@ -104,15 +106,21 @@ header('Cache-Control: no-store');
     <title>Connexion administrateur — Armoni Solutions</title>
     <style>
         body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
-             background:linear-gradient(135deg,#0f172a,#1e293b);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
-        .box{background:#fff;border-radius:20px;padding:40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-        h1{margin:0 0 6px;font-size:24px;color:#0f172a;text-align:center}
-        p.sub{margin:0 0 24px;text-align:center;color:#64748b;font-size:14px}
-        label{display:block;margin:14px 0 6px;font-size:14px;color:#0f172a}
-        input{width:100%;box-sizing:border-box;padding:14px 16px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px}
-        input:focus{outline:none;border-color:#2563eb}
-        button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
-        .err{background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:14px}
+             background:#0a0a0a;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+        .box{background:#111;border:1px solid rgba(203,154,39,.35);border-radius:18px;padding:40px;width:100%;max-width:400px;
+             box-shadow:0 24px 60px rgba(0,0,0,.6)}
+        h1{margin:0 0 6px;font-size:24px;color:#f5f5f5;text-align:center;font-weight:600}
+        p.sub{margin:0 0 24px;text-align:center;color:#a3a3a3;font-size:14px}
+        label{display:block;margin:14px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#a3a3a3}
+        input{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #333;border-radius:10px;font-size:16px;
+              background:#0d0d0d;color:#f5f5f5}
+        input:focus{outline:none;border-color:#cb9a27;box-shadow:0 0 0 3px rgba(203,154,39,.18)}
+        button{width:100%;margin-top:22px;padding:14px;border:1px solid #cb9a27;border-radius:999px;background:#cb9a27;
+               color:#0a0a0a;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+               transition:background .2s,transform .2s}
+        button:hover{background:#e0af34;transform:translateY(-1px)}
+        .err{background:rgba(192,57,43,.14);border:1px solid #c0392b;color:#ffb3a7;padding:10px 14px;border-radius:10px;
+             margin-bottom:10px;font-size:14px}
     </style>
 </head>
 <body>

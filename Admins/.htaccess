@@ -4,3 +4,13 @@
 </FilesMatch>
 # Option recommandée : limiter l'accès à des adresses IP connues (décommenter et adapter)
 # Require ip 203.0.113.10
+
+# Le dossier d'administration ne doit jamais être indexé ni mis en cache
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header always set Cache-Control "no-store, private"
+</IfModule>
+# Option forte : n'autoriser que ton adresse IP (décommenter et adapter)
+# <RequireAll>
+#     Require ip 203.0.113.10
+# </RequireAll>

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/* Acces direct interdit : ce fichier est fait pour etre inclus par une page. */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
 /**
  * includes/bootstrap.php — Socle de sécurité Armoni Solutions
  * À inclure en PREMIÈRE ligne de chaque page PHP :
@@ -158,7 +164,8 @@ function post_str(string $key, int $max = 255): string
     $v = $_POST[$key] ?? '';
     if (!is_string($v)) { return ''; }
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
-    return mb_substr(trim($v), 0, $max, 'UTF-8');
+    $trimmed = trim($v);
+    return function_exists('mb_substr') ? mb_substr($trimmed, 0, $max, 'UTF-8') : substr($trimmed, 0, $max);
 }
 
 function valid_email(string $v): bool
@@ -190,12 +197,14 @@ function throttle(string $bucket, int $max, int $windowSeconds): bool
 function password_policy_errors(string $pwd, string $username = ''): array
 {
     $errors = [];
-    if (mb_strlen($pwd) < 14) { $errors[] = '14 caractères minimum'; }
+    $pwdLen = function_exists('mb_strlen') ? mb_strlen($pwd, 'UTF-8') : strlen($pwd);
+    if ($pwdLen < 14) { $errors[] = '14 caractères minimum'; }
     $classes = (preg_match('/[a-z]/', $pwd) ? 1 : 0) + (preg_match('/[A-Z]/', $pwd) ? 1 : 0)
              + (preg_match('/\d/', $pwd) ? 1 : 0) + (preg_match('/[^a-zA-Z\d]/', $pwd) ? 1 : 0);
     if ($classes < 3) { $errors[] = 'au moins 3 types parmi minuscules, majuscules, chiffres, symboles'; }
-    $lower = mb_strtolower($pwd);
-    if ($username !== '' && str_contains($lower, mb_strtolower($username))) { $errors[] = "ne doit pas contenir l'identifiant"; }
+    $lower = function_exists('mb_strtolower') ? mb_strtolower($pwd, 'UTF-8') : strtolower($pwd);
+    $userLower = function_exists('mb_strtolower') ? mb_strtolower($username, 'UTF-8') : strtolower($username);
+    if ($username !== '' && str_contains($lower, $userLower)) { $errors[] = "ne doit pas contenir l'identifiant"; }
     foreach (['password', 'motdepasse', 'azerty', 'qwerty', 'admin', 'armoni', '123456'] as $weak) {
         if (str_contains($lower, $weak)) { $errors[] = "ne doit pas contenir un mot courant ($weak)"; break; }
     }
@@ -217,11 +226,57 @@ function admin_session_destroy(): void
 }
 
 /** Bloque l'accès si l'admin n'est pas pleinement authentifié (mot de passe ET 2FA). */
+/**
+ * Empreinte de session admin : lie la session au navigateur et à l'adresse IP.
+ * Un cookie volé et rejoué ailleurs ne passe pas.
+ */
+function admin_fingerprint(): string
+{
+    $salt = (string)(env('SESSION_SALT') ?: 'armoni-session');
+    return hash('sha256', $salt . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . client_ip());
+}
+
+/** Vérifie en base (au plus une fois par minute) que le compte admin est toujours actif. */
+function admin_still_active(int $adminId): bool
+{
+    try {
+        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', env('DB_HOST'), env('DB_NAME'));
+        $pdo = new PDO($dsn, (string)env('DB_ADMIN_USER'), (string)env('DB_ADMIN_PASS'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_TIMEOUT => 3,
+        ]);
+        $st = $pdo->prepare('SELECT is_active FROM admin_users WHERE id = ? LIMIT 1');
+        $st->execute([$adminId]);
+        $val = $st->fetchColumn();
+        return $val !== false && (int)$val === 1;
+    } catch (Throwable $e) {
+        error_log('admin_still_active: ' . $e->getMessage());
+        return true;   // base indisponible : on ne coupe pas la session, l'accès aux données échouera de toute façon
+    }
+}
+
 function require_admin(bool $json = false): array
 {
     secure_session_start();
     $now = time();
     $ok  = !empty($_SESSION['admin_id']) && !empty($_SESSION['admin_2fa_ok']);
+
+    // 1) la session doit venir du même navigateur / de la même IP
+    if ($ok && !hash_equals((string)($_SESSION['admin_fp'] ?? ''), admin_fingerprint())) {
+        admin_session_destroy();
+        $ok = false;
+    }
+
+    // 2) le compte doit toujours exister et être actif (vérifié au plus une fois par minute)
+    if ($ok && $now - (int)($_SESSION['admin_checked_at'] ?? 0) > 60) {
+        if (!admin_still_active((int)$_SESSION['admin_id'])) {
+            admin_session_destroy();
+            $ok = false;
+        } else {
+            $_SESSION['admin_checked_at'] = $now;
+        }
+    }
+
     if ($ok && ($now - (int)($_SESSION['admin_last_seen'] ?? 0) > ADMIN_IDLE_TIMEOUT
              || $now - (int)($_SESSION['admin_login_at'] ?? 0) > ADMIN_ABSOLUTE_TIMEOUT)) {
         admin_session_destroy();
@@ -250,6 +305,7 @@ function admin_tables(): array
         'demandes_service'    => ['status_col' => 'statut', 'read' => 'traitee', 'unread' => 'nouvelle'],
         'staff_management'    => ['status_col' => 'statut', 'read' => 'traitee', 'unread' => 'nouvelle'],
         'staff_pizzaiolo'     => ['status_col' => null,     'read' => null,      'unread' => null],
+        'users'               => ['status_col' => null,     'read' => null,      'unread' => null],
     ];
 }
 
@@ -262,4 +318,13 @@ function audit_log(PDO $pdo, string $action, ?string $table = null, ?int $record
     } catch (Throwable $e) {
         error_log('audit_log: ' . $e->getMessage());
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Bandeau de consentement cookies (pages HTML uniquement)          */
+/* ------------------------------------------------------------------ */
+require_once __DIR__ . '/cookie_consent.php';
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    // Injecte le bandeau avant </body> sans modifier les pages ni les réponses JSON.
+    ob_start('cookie_consent_inject');
 }

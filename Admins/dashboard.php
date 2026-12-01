@@ -140,6 +140,15 @@ $tables = [
         'fields' => ['id', 'nom', 'prenom', 'email', 'entreprise', 'type_etablissement', 'date_debut'],
         'date_field' => 'date_debut',
         'status_field' => null
+    ],
+    'users' => [
+        'name' => 'Comptes clients',
+        'icon' => 'users',
+        'color' => '#0ea5e9',
+        'fields' => ['id', 'email', 'prenom', 'nom', 'telephone', 'email_verified', 'is_active', 'created_at', 'last_login'],
+        'display' => ['email', 'prenom', 'nom', 'telephone', 'email_verified', 'is_active', 'created_at', 'last_login'],
+        'date_field' => 'created_at',
+        'status_field' => null
     ]
 ];
 
@@ -167,8 +176,6 @@ foreach ($tables as $table => $info) {
         $all_data[$table] = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         // Détails de la table
-        $stmt = $pdo->query("DESCRIBE $table");
-        $table_details[$table] = $stmt->fetchAll(PDO::FETCH_COLUMN);
         
     } catch (Exception $e) {
         $stats[$table]['error'] = $e->getMessage();
@@ -1011,7 +1018,8 @@ foreach ($tables as $table => $info) {
                                 <?php 
                                 $display_fields = ['name', 'nom', 'email', 'type_service', 'type_etablissement', 
                                                  'status', 'statut', 'created_at', 'date_debut', 'date_creation'];
-                                if (in_array($field, $display_fields)): ?>
+                                $cols = $info['display'] ?? $display_fields;
+                                if (in_array($field, $cols)): ?>
                                 <th><?php echo ucfirst(str_replace('_', ' ', $field)); ?></th>
                                 <?php endif; ?>
                             <?php endforeach; ?>
@@ -1033,8 +1041,7 @@ foreach ($tables as $table => $info) {
                             
                             <?php foreach ($info['fields'] as $field): ?>
                                 <?php if ($field === 'id') continue; ?>
-                                <?php if (in_array($field, ['name', 'nom', 'email', 'type_service', 'type_etablissement', 
-                                                          'status', 'statut', 'created_at', 'date_debut', 'date_creation'])): ?>
+                                <?php if (in_array($field, $cols)): ?>
                                 <td>
                                     <?php 
                                     $value = $row[$field] ?? '';
@@ -1284,7 +1291,8 @@ foreach ($tables as $table => $info) {
                 'demandes_production': 'industry',
                 'demandes_service': 'utensils',
                 'staff_management': 'user-tie',
-                'staff_pizzaiolo': 'pizza-slice'
+                'staff_pizzaiolo': 'pizza-slice',
+                'users': 'users'
             };
             return icons[table] || 'database';
         }

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../includes/bootstrap.php';
 
-session_start();
+secure_session_start();
 
 // Vérifier si c'est une requête AJAX
 $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && 
@@ -33,31 +33,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_once __DIR__ . '/../../includes/form_guard.php';
     form_guard('staff_service');   // CSRF + anti-robot + consentement + limitation de débit
     // Récupérer et nettoyer les données
-    $nom = trim($_POST['nom'] ?? '');
-    $prenom = trim($_POST['prenom'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $telephone = trim($_POST['telephone'] ?? '');
-    $date_debut = trim($_POST['date_debut'] ?? '');
-    $duree = trim($_POST['duree'] ?? '');
-    $nombre_personnes = trim($_POST['nombre_personnes'] ?? '');
-    $horaires = trim($_POST['horaires'] ?? '');
-    $type_service = trim($_POST['type_service'] ?? '');
-    $message = trim($_POST['message'] ?? '');
-    $service_type = trim($_POST['service_type'] ?? 'service_salle');
+    $nom            = post_str('nom', 80);
+$prenom         = post_str('prenom', 80);
+$email          = post_str('email', 254);
+$telephone      = post_str('telephone', 20);
+$date_debut     = post_str('date_debut', 10);
+$duree          = post_str('duree', 20);
+$nombre_personnes = post_str('nombre_personnes', 10);
+$horaires       = post_str('horaires', 200);
+$type_service   = post_str('type_service', 30);
+$message        = post_str('message', 3000);
+$service_type   = post_str('service_type', 30);
 
-    // Validation
-    $errors = [];
-    
-    if (empty($nom)) $errors[] = "Le nom est obligatoire";
-    if (empty($prenom)) $errors[] = "Le prénom est obligatoire";
-    if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Un email valide est obligatoire";
-    if (empty($telephone)) $errors[] = "Le téléphone est obligatoire";
-    if (empty($date_debut)) $errors[] = "La date de début est obligatoire";
-    if (empty($nombre_personnes)) $errors[] = "Le nombre de personnes est obligatoire";
-    if (empty($horaires)) $errors[] = "Les horaires sont obligatoires";
-    if (empty($type_service)) $errors[] = "Le type de service est obligatoire";
+$errors = [];
+if (!valid_name($nom))                                $errors[] = "Nom invalide";
+if (!valid_name($prenom))                             $errors[] = "Prenom invalide";
+if (!valid_email($email))                             $errors[] = "Email invalide";
+if (!valid_phone($telephone))                         $errors[] = "Telephone invalide";
+if (!valid_date($date_debut))                         $errors[] = "Date invalide";
+if (!in_array($duree, ['ponctuel','semaine','mois','long',''], true)) $errors[] = "Duree invalide";
+if (!in_array($nombre_personnes, ['1','2','3','4','5+',''], true)) $errors[] = "Nombre invalide";
+if ($horaires === '')                               $errors[] = "Horaires obligatoires";
+if (!in_array($type_service, ['restaurant','bar','evenement','reception','buffet','autre',''], true)) $errors[] = "Type service invalide";
+if (!in_array($service_type, ['service_salle','pizzaiolo','staff-production'], true)) $service_type = 'service_salle';
 
-    // Si erreurs, gérer selon le type de requête
     if (!empty($errors)) {
         if ($isAjax) {
             header('Content-Type: application/json');
@@ -82,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'message' => $message
             ];
             $_SESSION['errors'] = $errors;
-            header('Location: ' . $_SERVER['HTTP_REFERER']);
+            header('Location: staff-service.php');
             exit;
         }
     }
@@ -112,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
                 
                 $savedInDB = true;
-                error_log("Demande sauvegardée en BDD pour: $email");
+                error_log("Demande sauvegardee, id=" . ($pdo->lastInsertId() ?: "?"));
             } catch (PDOException $e) {
                 error_log("❌ Erreur BDD: " . $e->getMessage());
             }
@@ -467,7 +466,7 @@ function sendServiceEmail($nom, $prenom, $email, $telephone, $date_debut, $duree
     </html>';
     
   // Correction de l'expéditeur
-$headers = "From: \"Armoni Solutions\" <armoni>\r\n";
+$headers = "From: Armoni Solutions <" . (env('MAIL_FROM') ?: 'contact@armoni-solutions.fr') . ">\r\n";
 $headers .= "Return-Path: armoni.consult@gmail.com\r\n";
 $headers .= "Sender: armoni.consult@gmail.com\r\n";
 $headers .= "Reply-To: " . $email . "\r\n";
@@ -483,10 +482,7 @@ $headers .= "Importance: High";
             error_log("  $to");
             
             // RETOURNER un tableau avec le statut et le message
-            return [
-                'sent' => false,
-                'status' => ''
-            ];
+            return ['sent' => true, 'status' => 'Email envoye avec succes.'];
         } else {
             error_log(" Échec d'envoi email - première tentative");
             

@@ -1,4 +1,10 @@
 <?php
+
+/* Acces direct interdit : ce fichier est fait pour etre inclus par une page. */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
 /**
  * config/database.php — connexion PDO sans secret dans le code.
  * Les identifiants sont lus dans armoni.env (hors dossier web) ou config/.env.
@@ -13,7 +19,15 @@ class Database
 {
     public function getConnection(string $role = 'web'): ?PDO
     {
-        $prefix = ($role === 'admin') ? 'DB_ADMIN_' : 'DB_WEB_';
+        // Trois rôles MySQL aux droits distincts :
+        //   web    -> INSERT (formulaires publics)
+        //   admin  -> lecture/écriture (tableau de bord)
+        //   client -> comptes clients et demandes (espace client)
+        $prefix = match ($role) {
+            'admin'  => 'DB_ADMIN_',
+            'client' => 'DB_CLIENT_',
+            default  => 'DB_WEB_',
+        };
         try {
             $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', env('DB_HOST'), env('DB_NAME'));
             return new PDO($dsn, (string)env($prefix . 'USER'), (string)env($prefix . 'PASS'), [

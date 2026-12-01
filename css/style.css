@@ -1328,8 +1328,8 @@ a {
 /* ===== CORRECTION DU SIDEBAR STICKY ===== */
 .content-layout {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 80px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     margin: 80px 0;
     padding: 0;
     max-width: none;
@@ -1414,11 +1414,10 @@ a {
 }
 
 
-/* FORCER LE SIDEBAR À GAUCHE */
 .container .content-layout {
-    margin-left: -5% !important; /* Compense le width: 90% */
+    margin-left: 0 !important;
     padding-left: 0 !important;
-    width: 105% !important; /* Étend au-delà du container */
+    width: 100% !important;
 }
 
 
@@ -4279,3 +4278,28 @@ body:not(.dark-theme) .traiteur-feature-item[data-type="gallery"] .traiteur-feat
         right: 20px !important;
     }
 }
+
+.service-section[hidden],
+.tarif-section[hidden] {
+    display: none !important;
+}
+/* Icones en blanc */
+.white-icon { filter: brightness(0) invert(1); }
+
+/* === NOUVEAUX STYLES === */
+.desktop-nav .nav-link { padding: 8px 16px; border: 1px solid #000; border-radius: 6px; margin: 0 4px; font-weight: 600; transition: all 0.3s; }
+.desktop-nav .nav-link:hover { background: #000; color: #fff !important; }
+.consulting-img { width: 100%; height: 300px; object-fit: cover; border-radius: 8px; }
+.img-grayscale { filter: grayscale(100%); }
+.photo-btn { cursor: pointer; transition: transform 0.3s; }
+.photo-btn:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+.insta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #000; color: #fff !important; border-radius: 20px; font-size: 0.9em; text-decoration: none; }
+.text-visible { opacity: 1 !important; transform: none !important; }
+.realisation-card { text-align: center; margin: 40px 0; }
+.realisation-card img { max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px; }
+
+/* Force les images Consulting en couleur */
+.consulting-img, img.consulting-img, .consulting img { filter: none !important; -webkit-filter: none !important; }
+
+/* Force la couleur sur la page Consulting */
+body.consulting img, .page-consulting img, .consulting-section img, .consulting img { filter: none !important; -webkit-filter: none !important; mix-blend-mode: normal !important; }

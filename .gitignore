@@ -4,3 +4,11 @@ config/.env
 armoni.env
 *.log
 Admins/admin_access.log
+.playwright-mcp/
+.serena/
+*.pkl
+*.yml
+*.yaml
+_dev_artifacts/
+_backup_*/
+tools/

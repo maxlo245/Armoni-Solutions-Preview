@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/* Acces direct interdit : ce fichier est fait pour etre inclus par une page. */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
 /**
  * includes/form_guard.php — Contrôles communs aux formulaires de demande staff :
  * jeton CSRF, champ piège anti-robot, consentement obligatoire (avec preuve), limitation de débit.
@@ -8,7 +14,7 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/../config/database.php';
 
-function form_guard(string $formName): void
+function form_guard(string $formName, ?int $recordId = null): void
 {
     secure_session_start();
     $reply = function (int $code, bool $ok, string $msg): void {
@@ -35,8 +41,8 @@ function form_guard(string $formName): void
     try {
         $pdo = (new Database())->getConnection();
         if ($pdo) {
-            $pdo->prepare('INSERT INTO consent_log (form_name, policy_version) VALUES (?, ?)')
-                ->execute([$formName, POLICY_VERSION]);
+            $pdo->prepare('INSERT INTO consent_log (form_name, record_id, policy_version) VALUES (?, ?, ?)')
+                ->execute([$formName, $recordId, POLICY_VERSION]);
         }
     } catch (Throwable $e) {
         error_log('consent_log: ' . $e->getMessage());

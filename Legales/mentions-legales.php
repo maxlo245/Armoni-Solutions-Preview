@@ -167,7 +167,7 @@ $currentPage = 'mentions-legales';
 <header class="header">
     <div class="container">
         <div class="header-content">
-            <a href="../index.php" class="logo" onclick="scrollToTop()">
+            <a href="../index.php" class="logo">
                 <img src="../images/svg/logo-armoni.svg" alt="Armoni Logo">
             </a>
 
@@ -177,18 +177,18 @@ $currentPage = 'mentions-legales';
 
             <!-- Navigation Desktop -->
   <nav class="nav desktop-nav">
-    <a href="../index.php" class="nav-link" onclick="scrollToTop()">Accueil</a>
-    <a href="../index.php#traiteur" class="nav-link">Traiteur</a>
-    <a href="../index.php#consulting" class="nav-link">Consulting</a>
+    <a href="../index.php" class="nav-link">Accueil</a>
+    <a href="../Traiteur.php" class="nav-link">Traiteur</a>
+    <a href="../Consulting.php" class="nav-link">Consulting</a>
     
     <!-- Dropdown Menu Multi-level -->
     <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle">
+        <a href="../Extra-Staff.php" class="nav-dropdown-toggle">
             <span>Extra Staff</span>
             <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-        </button>
+        </a>
         
         <div class="nav-dropdown-menu">
             <div class="dropdown-header">
@@ -384,10 +384,11 @@ $currentPage = 'mentions-legales';
         </div>
         
         <nav class="mobile-nav">
-            <a href="../index.php" onclick="scrollToTop()">Accueil</a>
-            <a href="../Contact/contact.php" onclick="scrollToTop()">Contact</a>
-            <a href="../index.php#traiteur">Traiteur</a>
-            <a href="../index.php#consulting">Consulting</a>
+            <a href="../index.php">Accueil</a>
+            <a href="../Contact/contact.php">Contact</a>
+            <a href="../Traiteur.php">Traiteur</a>
+            <a href="../Consulting.php">Consulting</a>
+            <a href="../Extra-Staff.php">Extra Staff</a>
 
          
         </nav>
@@ -559,9 +560,9 @@ $currentPage = 'mentions-legales';
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul class="footer-links">
-                        <li><a href="../../index.php#traiteur">Traiteur</a></li>
-                        <li><a href="../../index.php#consulting">Consulting</a></li>
-                        <li><a href="../../index.php#staff">Extra Staff</a></li>
+                        <li><a href="../Traiteur.php">Traiteur</a></li>
+                        <li><a href="../Consulting.php">Consulting</a></li>
+                        <li><a href="../Extra-Staff.php">Extra Staff</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">

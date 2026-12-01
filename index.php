@@ -1,6 +1,54 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
-$version = '1.0.3';
+$version = '1.1.0';
+$pageConfigs = [
+    'presentation' => [
+        'title' => 'Armoni Solutions',
+        'heading' => "L'exigence au service de vos événements",
+        'description' => 'Traiteur, consulting et staffing pour vos besoins',
+        'canonical' => 'https://www.armoni-solutions.fr/'
+    ],
+    'traiteur' => [
+        'title' => 'Traiteur événementiel — Armoni Solutions',
+        'heading' => 'Traiteur événementiel',
+        'description' => 'Une cuisine faite maison et sur mesure pour vos événements.',
+        'canonical' => 'https://www.armoni-solutions.fr/Traiteur.php'
+    ],
+    'consulting' => [
+        'title' => 'Consulting — Armoni Solutions',
+        'heading' => 'Consulting en restauration',
+        'description' => 'Conseil, recrutement et accompagnement pour les établissements de restauration.',
+        'canonical' => 'https://www.armoni-solutions.fr/Consulting.php'
+    ],
+    'staff' => [
+        'title' => 'Extra Staff — Armoni Solutions',
+        'heading' => 'Extra Staff',
+        'description' => 'Du personnel qualifié pour renforcer vos équipes en salle et en cuisine.',
+        'canonical' => 'https://www.armoni-solutions.fr/Extra-Staff.php'
+    ],
+    'staff-salle' => [
+        'title' => 'Extra Staff en salle — Armoni Solutions',
+        'heading' => 'Extra Staff en salle',
+        'description' => 'Renforcez votre équipe avec du personnel de salle et des managers expérimentés.',
+        'canonical' => 'https://www.armoni-solutions.fr/Extra-Staff-Salle.php'
+    ],
+    'staff-cuisine' => [
+        'title' => 'Extra Staff en cuisine — Armoni Solutions',
+        'heading' => 'Extra Staff en cuisine',
+        'description' => 'Renforcez votre brigade avec des professionnels de cuisine qualifiés.',
+        'canonical' => 'https://www.armoni-solutions.fr/Extra-Staff-Cuisine.php'
+    ]
+];
+$currentPage = $currentPage ?? 'presentation';
+if (!isset($pageConfigs[$currentPage])) {
+    $currentPage = 'presentation';
+}
+$pageConfig = $pageConfigs[$currentPage];
+$servicePages = [
+    'traiteur' => 'Traiteur.php',
+    'consulting' => 'Consulting.php',
+    'staff' => 'Extra-Staff.php'
+];
 $services = [
     [
         'id' => 'traiteur',
@@ -16,8 +64,8 @@ $services = [
             [
                 'title' => 'Carte',
                 'type' => 'pdf',
-                'content' => 'Carte Traiteur 2024-2025',
-                'file' => 'images/pdf/Carte-Traiteur.pdf'
+                'content' => 'Carte Traiteur 2026-2027',
+                'file' => 'images/pdf/Carte-Traiteur-2026-2027.pdf'
             ],
 [
     'title' => 'Photos',
@@ -25,10 +73,10 @@ $services = [
     'content' => 'Découvrez nos réalisations',
     'images' => [
         'images/Photos/01.jpg',
-        'images/Photos/02.jpg',
-        'images/Photos/03.jpg',
-        'images/Photos/04.jpg',
-        'images/Photos/05.jpg',
+        'images/Photos/02.JPG',
+        'images/Photos/03.JPG',
+        'images/Photos/04.JPG',
+        'images/Photos/05.JPG',
         'images/Photos/06.jpg',
         'images/Photos/07.jpg',
         'images/Photos/08.jpg',
@@ -53,8 +101,8 @@ $services = [
         'introduction' => 'Armoni propose une gamme de services en soutien et support aux établissements de restauration.',
         'description' => '<strong>Qui renonce à devenir meilleur cesse d\'être bon</strong>',
         'features' => ['Aide au recrutement','Formation','Team Building', 'Stratégie', 'Optimisation', ],
-        'illustration' => 'images/Illustrations/standing-joint.png',
-        'illustration2' => 'images/Illustrations/test.png'
+        'illustration' => 'images/Illustrations/4e651b07b1b704b83cd197b898703f24.png',
+        'illustration2' => 'images/Illustrations/5103BQ89WBL._AC_UF1000,1000_QL80_.jpg'
     ],
     [
         'id' => 'staff',
@@ -71,16 +119,16 @@ $services = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Armoni Solutions</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
+<title><?php echo htmlspecialchars($pageConfig['title'], ENT_QUOTES, 'UTF-8'); ?></title>
+
+
 
 <!-- SEO Meta Tags -->
-<meta name="description" content="Armoni Solutions : services de traiteur événementiel, consulting restauration, staff qualifié pour vos événements. Cuisine, salle, management et production.">
+<meta name="description" content="<?php echo htmlspecialchars($pageConfig['description'], ENT_QUOTES, 'UTF-8'); ?>">
 <meta name="keywords" content="traiteur, événementiel, consulting, staff, restauration, cuisine, salle, management, pizzaiolo, production, armoni solutions, événement, buffet">
 
 <!-- Canonical URL -->
-<link rel="canonical" href="https://www.armoni-solutions.fr/">
+<link rel="canonical" href="<?php echo htmlspecialchars($pageConfig['canonical'], ENT_QUOTES, 'UTF-8'); ?>">
 
 <!-- Google Site Verification -->
 <meta name="google-site-verification" content="XUsnrc7H7UA5NuIoGTb__aPGNMEjXGXd6c3vy6HbKzI" />
@@ -97,10 +145,10 @@ $services = [
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Armoni Solutions">
 
-<meta property="og:title" content="Armoni Solutions">
-<meta property="og:description" content="Services de traiteur événementiel, consulting restauration, staff qualifié pour vos événements.">
+<meta property="og:title" content="<?php echo htmlspecialchars($pageConfig['title'], ENT_QUOTES, 'UTF-8'); ?>">
+<meta property="og:description" content="<?php echo htmlspecialchars($pageConfig['description'], ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://www.armoni-solutions.fr/">
+<meta property="og:url" content="<?php echo htmlspecialchars($pageConfig['canonical'], ENT_QUOTES, 'UTF-8'); ?>">
 <meta property="og:site_name" content="Armoni Solutions">
 <meta property="og:locale" content="fr_FR">
 
@@ -117,30 +165,30 @@ $services = [
 <script src="js/script.js?v=<?php echo $version; ?>"></script>
 
 </head>
-<body>
+<body class="dark-theme">
 
 <!-- Header -->
 <header class="header">
     <div class="container">
         <div class="header-content">
-            <a href="#" class="logo" onclick="scrollToTop()">
-                <img src="images/svg/logo-armoni.svg" alt="Armoni Logo">
+            <a href="index.php" class="logo">
+                <img src="images/svg/logo-armoni-carre.svg" alt="Armoni Solutions">
             </a>
 
             <!-- Navigation Desktop -->
             <nav class="nav desktop-nav">
-                <a href="#top" class="nav-link" onclick="scrollToTop()">Accueil</a>
-                <a href="#traiteur" class="nav-link">Traiteur</a>
-                <a href="#consulting" class="nav-link">Consulting</a>
+                <a href="index.php" class="nav-link<?php echo $currentPage === 'presentation' ? ' active' : ''; ?>"<?php echo $currentPage === 'presentation' ? ' aria-current="page"' : ''; ?>>Accueil</a>
+                <a href="Traiteur.php" class="nav-link<?php echo $currentPage === 'traiteur' ? ' active' : ''; ?>"<?php echo $currentPage === 'traiteur' ? ' aria-current="page"' : ''; ?>>Traiteur</a>
+                <a href="Consulting.php" class="nav-link<?php echo $currentPage === 'consulting' ? ' active' : ''; ?>"<?php echo $currentPage === 'consulting' ? ' aria-current="page"' : ''; ?>>Consulting</a>
                 
                 <!-- Dropdown Menu Multi-level -->
                 <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle">
+                    <a href="Extra-Staff.php" class="nav-dropdown-toggle<?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? ' active' : ''; ?>"<?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? ' aria-current="page"' : ''; ?>>
                         <span>Extra Staff</span>
                         <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
                             <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                    </button>
+                    </a>
                     
                     <div class="nav-dropdown-menu">
                         <div class="dropdown-header">
@@ -276,6 +324,7 @@ $services = [
                     </div>
                 </div>
                 
+                <a href="Compte/index.php" class="nav-link">Mon compte</a>
                 <a href="Contact/contact.php" class="nav-link contact-link">
                     <svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
                         <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z" fill="currentColor"/>
@@ -323,10 +372,12 @@ $services = [
         <div class="mobile-nav-header"></div>
         
         <nav class="mobile-nav">
-            <a href="#" class="active" onclick="scrollToTop()">Accueil</a>
-            <a href="Contact/contact.php" onclick="scrollToTop()">Contact</a>
-            <a href="#traiteur">Traiteur</a>
-            <a href="#consulting">Consulting</a>
+            <a href="index.php"<?php echo $currentPage === 'presentation' ? ' class="active" aria-current="page"' : ''; ?>>Accueil</a>
+            <a href="Contact/contact.php">Contact</a>
+            <a href="Traiteur.php"<?php echo $currentPage === 'traiteur' ? ' class="active" aria-current="page"' : ''; ?>>Traiteur</a>
+            <a href="Consulting.php"<?php echo $currentPage === 'consulting' ? ' class="active" aria-current="page"' : ''; ?>>Consulting</a>
+            <a href="Extra-Staff.php"<?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? ' class="active" aria-current="page"' : ''; ?>>Extra Staff</a>
+            <a href="Compte/index.php">Mon compte</a>
         </nav>
     </div>
 </div>
@@ -338,8 +389,8 @@ $services = [
     <div class="container">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>L'exigence au service de vos événements</h1>
-                <p>Traiteur, consulting et staffing pour vos besoins</p>
+                <h1><?php echo htmlspecialchars($pageConfig['heading'], ENT_QUOTES, 'UTF-8'); ?></h1>
+                <p><?php echo htmlspecialchars($pageConfig['description'], ENT_QUOTES, 'UTF-8'); ?></p>
             </div>
             
             <!-- Instagram -->
@@ -366,29 +417,9 @@ $services = [
 <main class="main-content">
     <div class="container">
         <div class="content-layout">
-            <!-- Sidebar Menu Gauche -->
-            <aside class="sidebar left-sidebar">
-                <nav class="sidebar-nav">
-                    <!-- Présentation en premier dans la sidebar -->
-                    <a href="#presentation" class="sidebar-item">
-                        <span class="sidebar-icon"></span>
-                        <span class="sidebar-text">Présentation</span>
-                    </a>
-
-                    <!-- Services ensuite -->
-                    <?php foreach ($services as $service): ?>
-                    <a href="#<?php echo $service['id']; ?>" class="sidebar-item">
-                        <span class="sidebar-icon"><?php echo $service['icon']; ?></span>
-                        <span class="sidebar-text"><?php echo htmlspecialchars($service['title']); ?></span>
-                    </a>
-                    <?php endforeach; ?>
-                </nav>
-            </aside>
-
-            <!-- Services Content -->
             <div class="services-content">
                 <!-- Présentation -->
-                <section id="presentation" class="service-section">
+                <section id="presentation" class="service-section" <?php echo $currentPage === 'presentation' ? '' : 'hidden'; ?>>
                     <div class="service-header">
                         <div class="service-title-group">
                             <span class="service-icon"></span>
@@ -416,7 +447,7 @@ $services = [
                 </section>
 
                 <!-- Section Traiteur améliorée -->
-                <section id="traiteur" class="service-section">
+                <section id="traiteur" class="service-section" <?php echo $currentPage === 'traiteur' ? '' : 'hidden'; ?>>
                     <div class="service-header">
                         <div class="service-title-group">
                             <span class="service-icon"></span>
@@ -461,14 +492,11 @@ $services = [
                                             </div>
                                             <div class="pdf-card-preview">
                                                 <div class="pdf-preview-sheet">
-                                                    <img src="images/pdf/preview.png" 
-                                                         alt="Aperçu de la carte traiteur" 
-                                                         class="pdf-preview-image"
-                                                         loading="lazy">
+                                                    <span class="pdf-preview-placeholder" aria-hidden="true">Carte<br>Traiteur</span>
                                                 </div>
                                             </div>
                                             <div class="pdf-card-action">
-                                                <span>Consulter la carte</span>
+                                                <span class="card-action-btn">Consulter la carte</span>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                                                     <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" fill="currentColor"/>
                                                 </svg>
@@ -478,26 +506,18 @@ $services = [
                                 <?php elseif ($feature['type'] === 'gallery'): ?>
                                     <div class="gallery-card" data-gallery='<?php echo htmlspecialchars(json_encode($feature['images'])); ?>'>
                                         <div class="gallery-card-inner">
-                                            <div class="gallery-card-grid">
-                                                <?php 
-                                                $previewImages = array_slice($feature['images'], 0, 4);
-                                                foreach ($previewImages as $index => $image): 
-                                                    $isLast = $index === 3 && count($feature['images']) > 4;
-                                                ?>
-                                                    <div class="gallery-grid-item <?php echo $isLast ? 'more-overlay' : ''; ?>" 
-                                                         style="background-image: url('<?php echo $image; ?>')">
-                                                        <?php if ($isLast): ?>
-                                                            <div class="more-count">+<?php echo count($feature['images']) - 4; ?></div>
-                                                        <?php endif; ?>
-                                                    </div>
-                                                <?php endforeach; ?>
+                                            <div class="gallery-card-image-container">
+                                                <img class="gallery-card-single-image"
+                                                     src="<?php echo htmlspecialchars($feature['images'][0], ENT_QUOTES, 'UTF-8'); ?>"
+                                                     alt="Réalisation Armoni Solutions — traiteur événementiel"
+                                                     loading="lazy">
                                             </div>
                                             <div class="gallery-card-info">
                                                 <h4 class="gallery-card-title"><?php echo htmlspecialchars($feature['content']); ?></h4>
                                                 <p class="gallery-card-subtitle"><?php echo count($feature['images']); ?> photos</p>
                                             </div>
                                             <div class="gallery-card-action">
-                                                <span>Voir la galerie</span>
+                                                <span class="card-action-btn">Consulter les photos</span>
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                                                     <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" fill="currentColor"/>
                                                 </svg>
@@ -512,35 +532,35 @@ $services = [
                 </section>
 
                 <!-- Section Consulting améliorée avec deux images -->
-                <section id="consulting" class="service-section consulting-section">
-                    <div class="service-header">
+                <section id="consulting" class="service-section consulting-section" <?php echo $currentPage === 'consulting' ? '' : 'hidden'; ?>>
+                    <div class="service-header consulting-header">
                         <div class="service-title-group">
                             <span class="service-icon"></span>
                             <h2><?php echo htmlspecialchars($services[1]['title']); ?></h2>
                         </div>
                         
-                        <!-- Deux images côte à côte -->
-                        <div class="consulting-images-wrapper">
-                            <?php if (!empty($services[1]['illustration'])): ?>
-                            <div class="consulting-image-main">
-                                <img src="<?php echo $services[1]['illustration']; ?>" 
-                                     alt="Illustration Consulting - Personne debout" 
-                                     class="consulting-img"
-                                     loading="lazy">
-                            </div>
-                            <?php endif; ?>
-                            
-                            <?php if (!empty($services[1]['illustration2'])): ?>
-                            <div class="consulting-image-secondary">
-                                <img src="<?php echo $services[1]['illustration2']; ?>" 
-                                     alt="Illustration Consulting - Équipe" 
-                                     class="consulting-img"
-                                     loading="lazy">
-                            </div>
-                            <?php endif; ?>
                         </div>
+
+                    <div class="consulting-visuals">
+                        <?php if (!empty($services[1]['illustration'])): ?>
+                        <figure class="consulting-figure">
+                            <img src="<?php echo $services[1]['illustration']; ?>"
+                                 alt="Service et réception — consulting Armoni Solutions"
+                                 class="consulting-img"
+                                 loading="lazy">
+                        </figure>
+                        <?php endif; ?>
+
+                        <?php if (!empty($services[1]['illustration2'])): ?>
+                        <figure class="consulting-figure">
+                            <img src="<?php echo $services[1]['illustration2']; ?>"
+                                 alt="Standards de service et accueil — consulting Armoni Solutions"
+                                 class="consulting-img"
+                                 loading="lazy">
+                        </figure>
+                        <?php endif; ?>
                     </div>
-                    
+
                     <!-- Introduction AVANT la citation -->
                     <div class="consulting-introduction">
                         <p><?php echo htmlspecialchars($services[1]['introduction']); ?></p>
@@ -562,7 +582,7 @@ $services = [
                     </div>
                 </section>
 <!-- Section Extra Staff avec image à droite du titre -->
-<section id="staff" class="service-section">
+<section id="staff" class="service-section" <?php echo in_array($currentPage, ['staff', 'staff-salle', 'staff-cuisine'], true) ? '' : 'hidden'; ?>>
     <div class="service-header">
         <div class="service-title-group">
             <div class="title-text">
@@ -571,7 +591,7 @@ $services = [
             </div>
 
             <!-- Image Extra Staff -->
-            <img src="images/Illustrations/main-cloche-removed.png" alt="Extra Staff" class="service-title-image">
+            <img src="images/Illustrations/64-646995_winners-chapel-hospitality-unit-hd-png-download.png" alt="Équipe Armoni Solutions — extra staff en salle et en cuisine" class="service-title-image">
         </div>
     </div>
 
@@ -586,9 +606,9 @@ $services = [
                 <span class="feature-dot"></span>
 
                 <?php if ($feature === 'Salle'): ?>
-                    <a href="#staff-salle" class="feature-link"><?php echo htmlspecialchars($feature); ?></a>
+                    <a href="Extra-Staff-Salle.php" class="feature-link"><?php echo htmlspecialchars($feature); ?></a>
                 <?php elseif ($feature === 'Cuisine'): ?>
-                    <a href="#staff-cuisine" class="feature-link"><?php echo htmlspecialchars($feature); ?></a>
+                    <a href="Extra-Staff-Cuisine.php" class="feature-link"><?php echo htmlspecialchars($feature); ?></a>
                 <?php else: ?>
                     <span class="feature-text"><?php echo htmlspecialchars($feature); ?></span>
                 <?php endif; ?>
@@ -599,7 +619,7 @@ $services = [
 
 
                 <!-- Section SALLE avec image de fond -->
-                <div id="staff-salle" class="tarif-section salle-section">
+                <div id="staff-salle" class="tarif-section salle-section" <?php echo $currentPage === 'staff-salle' ? '' : 'hidden'; ?>>
                     <div class="section-bg-image salle-bg-image"></div>
                     
                     <div class="tarif-section-content">
@@ -633,7 +653,7 @@ $services = [
                 </div>
 
                 <!-- Section CUISINE avec image de fond intégrée -->
-                <div id="staff-cuisine" class="tarif-section cuisine-section">
+                <div id="staff-cuisine" class="tarif-section cuisine-section" <?php echo $currentPage === 'staff-cuisine' ? '' : 'hidden'; ?>>
                     <div class="section-bg-image"></div>
                     
                     <div class="tarif-section-content">
@@ -667,10 +687,6 @@ $services = [
                 </div>
             </div>
 
-            <!-- Sidebar Menu Droit - VIDE -->
-            <aside class="sidebar right-sidebar">
-                <!-- Sidebar droite vide -->
-            </aside>
         </div>
     </div>
 </main>
@@ -681,7 +697,7 @@ $services = [
     <div class="modal-content pdf-modal">
         <div class="modal-header">
             <div class="modal-header-content">
-                <h3 id="pdfTitle">Carte Traiteur 2024-2025</h3>
+                <h3 id="pdfTitle">Carte Traiteur 2026-2027</h3>
                 <div class="modal-actions">
                     <button class="modal-btn download-btn" onclick="downloadPdf()">
                         Télécharger
@@ -769,9 +785,9 @@ $services = [
             <div class="footer-section">
                 <h4>Services</h4>
                 <ul class="footer-links">
-                    <li><a href="#traiteur">Traiteur</a></li>
-                    <li><a href="#consulting">Consulting</a></li>
-                    <li><a href="#staff">Extra Staff</a></li>
+                    <li><a href="Traiteur.php">Traiteur</a></li>
+                    <li><a href="Consulting.php">Consulting</a></li>
+                    <li><a href="Extra-Staff.php">Extra Staff</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -967,387 +983,5 @@ function scrollToTop() {
 }
 </script>
 
-
-
-
-
-
-
-
-
-
-
-<script>
-// ===== VERSION COMPLÈTE - GÈRE DESKTOP ET MOBILE =====
-document.addEventListener('DOMContentLoaded', function() {
-    // 1. INITIALISER APRÈS UN COURT DÉLAI
-    setTimeout(initNavigation, 50);
-    
-    function initNavigation() {
-        // 2. RÉCUPÉRER LES ÉLÉMENTS (DESKTOP + MOBILE)
-        const header = document.querySelector('.header');
-        const headerHeight = header ? header.offsetHeight : 80;
-        
-        // 3. SECTIONS ET LEURS LIENS (DESKTOP)
-        const desktopSections = {
-            'top': { 
-                element: null, 
-                link: document.querySelector('.desktop-nav .nav-link[href="#top"], .desktop-nav .nav-link[href="#"]')
-            },
-            'traiteur': { 
-                element: document.getElementById('traiteur'), 
-                link: document.querySelector('.desktop-nav .nav-link[href="#traiteur"]')
-            },
-            'consulting': { 
-                element: document.getElementById('consulting'), 
-                link: document.querySelector('.desktop-nav .nav-link[href="#consulting"]')
-            },
-            'staff': { 
-                element: document.getElementById('staff'), 
-                button: document.querySelector('.desktop-nav .nav-dropdown-toggle'),
-                span: document.querySelector('.desktop-nav .nav-dropdown-toggle span')
-            }
-        };
-        
-        // 4. LIENS MOBILE
-        const mobileSections = {
-            'top': { 
-                link: document.querySelector('.mobile-nav a[href="#"], .mobile-nav a[href="#top"]')
-            },
-            'traiteur': { 
-                link: document.querySelector('.mobile-nav a[href="#traiteur"]')
-            },
-            'consulting': { 
-                link: document.querySelector('.mobile-nav a[href="#consulting"]')
-            },
-            'staff': { 
-                link: document.querySelector('.mobile-nav a[href="#staff"]')
-            }
-        };
-        
-        // 5. FONCTION POUR ACTIVER/DÉSACTIVER LES DEUX MENUS
-        function setActive(sectionKey) {
-            // Désactiver tout sur desktop
-            Object.values(desktopSections).forEach(section => {
-                if (section.link) section.link.classList.remove('active');
-                if (section.button) section.button.classList.remove('active');
-                if (section.span) section.span.classList.remove('active');
-            });
-            
-            // Désactiver tout sur mobile
-            Object.values(mobileSections).forEach(section => {
-                if (section.link) section.link.classList.remove('active');
-            });
-            
-            // Activer la bonne section sur desktop
-            const desktopSection = desktopSections[sectionKey];
-            if (desktopSection) {
-                if (desktopSection.link) desktopSection.link.classList.add('active');
-                if (desktopSection.button) {
-                    desktopSection.button.classList.add('active');
-                    if (desktopSection.span) desktopSection.span.classList.add('active');
-                }
-            }
-            
-            // Activer la bonne section sur mobile
-            const mobileSection = mobileSections[sectionKey];
-            if (mobileSection && mobileSection.link) {
-                mobileSection.link.classList.add('active');
-            }
-        }
-        
-        // 6. GESTION DE L'ANCRE INITIALE - AMÉLIORÉE
-        let isInitialLoad = true; // Nouveau flag pour détecter le chargement initial
-        
-        function handleInitialHash() {
-            const hash = window.location.hash;
-            
-            console.log('Hash initial:', hash, 'isInitialLoad:', isInitialLoad);
-            
-            // Si on a une ancre valide (#consulting, #traiteur, #staff)
-            if (hash && hash !== '#' && hash !== '#top') {
-                const sectionKey = hash.replace('#', '');
-                
-                if (desktopSections[sectionKey] && desktopSections[sectionKey].element) {
-                    console.log('Activation initiale pour:', sectionKey);
-                    
-                    // Activer immédiatement DANS LES DEUX MENUS
-                    setActive(sectionKey);
-                    
-                    // Si c'est le chargement initial, scroll vers la section
-                    if (isInitialLoad) {
-                        console.log('Scroll initial vers:', sectionKey);
-                        setTimeout(() => {
-                            const targetPos = desktopSections[sectionKey].element.offsetTop - headerHeight - 20;
-                            window.scrollTo({ top: targetPos, behavior: 'instant' }); // instant au lieu de smooth
-                        }, 100);
-                    }
-                    
-                    return sectionKey; // Retourner la clé activée
-                }
-            }
-            
-            return false; // Pas d'ancre traitée
-        }
-        
-        // 7. DÉTECTION AU SCROLL - TEMPS RÉEL
-        let ticking = false;
-        let ignoreNextScroll = false; // Pour ignorer le scroll après un click
-        
-        function detectActiveSection() {
-            // Si on doit ignorer le scroll (après un click), on retourne null
-            if (ignoreNextScroll) {
-                ignoreNextScroll = false;
-                return null;
-            }
-            
-            const scrollPos = window.scrollY + headerHeight / 2;
-            
-            // Zone haute pour "top" - plus grande zone
-            if (scrollPos < headerHeight + 200) {
-                return 'top';
-            }
-            
-            // Obtenir les positions des sections
-            const traiteurTop = desktopSections.traiteur.element ? 
-                desktopSections.traiteur.element.offsetTop - headerHeight - 50 : Infinity;
-            const traiteurBottom = desktopSections.traiteur.element ? 
-                desktopSections.traiteur.element.offsetTop + desktopSections.traiteur.element.offsetHeight - headerHeight : Infinity;
-            
-            const consultingTop = desktopSections.consulting.element ? 
-                desktopSections.consulting.element.offsetTop - headerHeight - 50 : Infinity;
-            const consultingBottom = desktopSections.consulting.element ? 
-                desktopSections.consulting.element.offsetTop + desktopSections.consulting.element.offsetHeight - headerHeight : Infinity;
-            
-            const staffTop = desktopSections.staff.element ? 
-                desktopSections.staff.element.offsetTop - headerHeight - 50 : Infinity;
-            const staffBottom = desktopSections.staff.element ? 
-                desktopSections.staff.element.offsetTop + desktopSections.staff.element.offsetHeight - headerHeight : Infinity;
-            
-            // Vérifier si on est dans la zone de staff (priorité haute)
-            if (scrollPos >= staffTop) {
-                return 'staff';
-            }
-            
-            // Vérifier si on est dans la zone de consulting
-            if (scrollPos >= consultingTop && scrollPos < consultingBottom) {
-                return 'consulting';
-            }
-            
-            // Vérifier si on est dans la zone de traiteur
-            if (scrollPos >= traiteurTop && scrollPos < traiteurBottom) {
-                return 'traiteur';
-            }
-            
-            // Si on est au-delà de la dernière section, garder staff
-            if (scrollPos >= staffTop) {
-                return 'staff';
-            }
-            
-            // Par défaut, retourner à 'top'
-            return 'top';
-        }
-        
-        // 8. GESTION DU SCROLL - TEMPS RÉEL
-        let currentActive = 'top'; // Commencer par 'top' par défaut
-        
-        function handleScroll() {
-            // Ignorer le scroll pendant l'initialisation
-            if (isInitialLoad) return;
-            
-            if (!ticking) {
-                requestAnimationFrame(function() {
-                    const newActive = detectActiveSection();
-                    if (newActive && newActive !== currentActive) {
-                        currentActive = newActive;
-                        setActive(newActive);
-                    }
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }
-        
-        // 9. GESTION DES CLICS (DESKTOP)
-        function setupDesktopClickHandlers() {
-            // Liens de navigation desktop
-            document.querySelectorAll('.desktop-nav .nav-link[href^="#"]').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const href = this.getAttribute('href');
-                    
-                    e.preventDefault();
-                    
-                    const sectionKey = href.replace('#', '') || 'top';
-                    
-                    console.log('Click desktop sur:', sectionKey);
-                    
-                    // Activer immédiatement DANS LES DEUX MENUS
-                    setActive(sectionKey);
-                    currentActive = sectionKey;
-                    ignoreNextScroll = true; // Ignorer le prochain scroll
-                    
-                    // Scroll si la section existe
-                    if (sectionKey !== 'top' && desktopSections[sectionKey].element) {
-                        const targetPos = desktopSections[sectionKey].element.offsetTop - headerHeight - 20;
-                        window.scrollTo({ top: targetPos, behavior: 'smooth' });
-                    } else {
-                        // Scroll vers le haut
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                    
-                    // Mettre à jour l'URL
-                    history.pushState(null, null, sectionKey === 'top' ? '#' : href);
-                });
-            });
-            
-            // Bouton Extra Staff desktop
-            if (desktopSections.staff.button) {
-                desktopSections.staff.button.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    console.log('Click staff button');
-                    
-                    // Activer immédiatement DANS LES DEUX MENUS
-                    setActive('staff');
-                    currentActive = 'staff';
-                    ignoreNextScroll = true; // Ignorer le prochain scroll
-                    
-                    // Scroll vers staff
-                    if (desktopSections.staff.element) {
-                        const targetPos = desktopSections.staff.element.offsetTop - headerHeight - 20;
-                        window.scrollTo({ top: targetPos, behavior: 'smooth' });
-                    }
-                    
-                    // Mettre à jour l'URL
-                    history.pushState(null, null, '#staff');
-                });
-            }
-        }
-        
-        // 10. GESTION DES CLICS (MOBILE)
-        function setupMobileClickHandlers() {
-            // Liens de navigation mobile
-            document.querySelectorAll('.mobile-nav a[href^="#"]').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const href = this.getAttribute('href');
-                    
-                    e.preventDefault();
-                    
-                    const sectionKey = href.replace('#', '') || 'top';
-                    
-                    console.log('Click mobile sur:', sectionKey);
-                    
-                    // Activer immédiatement DANS LES DEUX MENUS
-                    setActive(sectionKey);
-                    currentActive = sectionKey;
-                    ignoreNextScroll = true; // Ignorer le prochain scroll
-                    
-                    // Scroll si la section existe
-                    if (sectionKey !== 'top' && desktopSections[sectionKey].element) {
-                        const targetPos = desktopSections[sectionKey].element.offsetTop - headerHeight - 20;
-                        window.scrollTo({ top: targetPos, behavior: 'smooth' });
-                    } else {
-                        // Scroll vers le haut
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                    
-                    // Mettre à jour l'URL
-                    history.pushState(null, null, sectionKey === 'top' ? '#' : href);
-                    
-                    // Fermer le menu mobile
-                    if (typeof closeMobileMenu === 'function') {
-                        closeMobileMenu();
-                    }
-                });
-            });
-        }
-        
-        // 11. INITIALISATION - CORRIGÉE
-        const activatedSection = handleInitialHash();
-        
-        if (activatedSection) {
-            // Une section a été activée via le hash
-            currentActive = activatedSection;
-            console.log('Section activée via hash:', currentActive);
-        } else {
-            // Pas de hash, commencer par 'top'
-            setActive('top');
-            currentActive = 'top';
-            console.log('Pas de hash, activation de top');
-        }
-        
-        // Marquer que l'initialisation est terminée
-        setTimeout(() => {
-            isInitialLoad = false;
-            console.log('Initialisation terminée, isInitialLoad = false');
-        }, 500);
-        
-        // Configurer les gestionnaires
-        setupDesktopClickHandlers();
-        setupMobileClickHandlers();
-        
-        // Écouter le scroll - TEMPS RÉEL (mais ignoré pendant l'init)
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        
-        // Écouter les changements d'hash (quand on revient d'une autre page)
-        window.addEventListener('hashchange', function() {
-            const hash = window.location.hash;
-            const sectionKey = hash.replace('#', '') || 'top';
-            
-            console.log('Hash change détecté:', hash, '->', sectionKey);
-            
-            if (desktopSections[sectionKey]) {
-                setActive(sectionKey);
-                currentActive = sectionKey;
-                ignoreNextScroll = true; // Ignorer le scroll automatique
-                
-                // Si c'est une vraie section (pas top), scroll vers elle
-                if (sectionKey !== 'top' && desktopSections[sectionKey].element) {
-                    setTimeout(() => {
-                        const targetPos = desktopSections[sectionKey].element.offsetTop - headerHeight - 20;
-                        window.scrollTo({ top: targetPos, behavior: 'instant' });
-                    }, 50);
-                }
-            }
-        });
-        
-        // Écouter aussi pour les petits mouvements
-        window.addEventListener('wheel', handleScroll, { passive: true });
-    }
-});
-</script>
-
-
-<script>
-// AJOUTE CETTE FONCTION POUR GÉRER LES CLICS
-document.querySelectorAll('.sidebar-item').forEach(item => {
-    item.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        // Récupérer l'ID cible (retirer le #)
-        const href = this.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
-        
-        const targetId = href.substring(1);
-        const targetElement = document.getElementById(targetId);
-        
-        if (targetElement) {
-            // Calculer la position exacte
-            const header = document.querySelector('.header');
-            const headerHeight = header ? header.offsetHeight : 80;
-            const offset = 20; // Marge supplémentaire
-            
-            const targetPosition = targetElement.offsetTop - headerHeight - offset;
-            
-            // Scroll smooth manuel
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-            
-            // Mettre à jour l'URL
-            history.pushState(null, null, href);
-        }
-    });
-});
-</script>
+</body>
+</html>

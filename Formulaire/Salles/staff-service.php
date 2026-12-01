@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../../includes/bootstrap.php';
-session_start(); // ← CETTE LIGNE
+secure_session_start(); // ← CETTE LIGNE
 $currentPage = 'service';
 $serviceType = 'Service en salle';
 ?>
@@ -67,23 +67,23 @@ $serviceType = 'Service en salle';
 <header class="header">
     <div class="container">
         <div class="header-content">
-            <a href="../../" class="logo" onclick="scrollToTop()">
+            <a href="../../index.php" class="logo">
                 <img src="../../images/svg/logo-armoni.svg" alt="Armoni Logo">
             </a>
             <!-- Navigation Desktop -->
 <nav class="nav desktop-nav">
     <a href="../../index.php" class="nav-link">Accueil</a>
-    <a href="../../index.php#traiteur" class="nav-link">Traiteur</a>
-    <a href="../../index.php#consulting" class="nav-link">Consulting</a>
+    <a href="../../Traiteur.php" class="nav-link">Traiteur</a>
+    <a href="../../Consulting.php" class="nav-link">Consulting</a>
     
     <!-- Dropdown Menu Multi-level -->
     <div class="nav-dropdown">
-    <button class="nav-dropdown-toggle <?php echo ($currentPage == 'service' || $currentPage == 'management') ? 'active' : ''; ?>">
+    <a href="../../Extra-Staff.php" class="nav-dropdown-toggle <?php echo ($currentPage == 'service' || $currentPage == 'management') ? 'active' : ''; ?>">
         <span>Extra Staff</span>
         <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-    </button>
+    </a>
         
         <div class="nav-dropdown-menu">
             <div class="dropdown-header">
@@ -280,10 +280,11 @@ $serviceType = 'Service en salle';
         </div>
         
         <nav class="mobile-nav">
-            <a href="../../index.php" class="active" onclick="scrollToTop()">Accueil</a>
-            <a href="../../Contact/contact.php" onclick="scrollToTop()">Contact</a>
-            <a href="../../index.php#traiteur">Traiteur </a>
-            <a href="../../index.php#consulting">Consulting</a>
+            <a href="../../index.php" class="active">Accueil</a>
+            <a href="../../Contact/contact.php">Contact</a>
+            <a href="../../Traiteur.php">Traiteur </a>
+            <a href="../../Consulting.php">Consulting</a>
+            <a href="../../Extra-Staff.php">Extra Staff</a>
         </nav>
         
 
@@ -318,7 +319,7 @@ function scrollToTop() {
 <!-- Messages d'alerte -->
 <?php if (isset($_SESSION['success'])): ?>
     <div class="alert alert-success">
-        <?php echo $_SESSION['success']; unset($_SESSION['success']); ?>
+        <?php echo e($_SESSION['success']); unset($_SESSION['success']); ?>
     </div>
 <?php endif; ?>
 
@@ -327,7 +328,7 @@ function scrollToTop() {
         <h3>Erreur :</h3>
         <ul>
             <?php foreach ($_SESSION['errors'] as $error): ?>
-                <li><?php echo $error; ?></li>
+                <li><?php echo e($error); ?></li>
             <?php endforeach; ?>
             <?php unset($_SESSION['errors']); ?>
         </ul>
@@ -499,9 +500,9 @@ function scrollToTop() {
                 <div class="footer-section">
                     <h4>Services</h4>
                     <ul class="footer-links">
-                        <li><a href="../../index.php#traiteur">Traiteur</a></li>
-                        <li><a href="../../index.php#consulting">Consulting</a></li>
-                        <li><a href="../../index.php#staff">Extra Staff</a></li>
+                        <li><a href="../../Traiteur.php">Traiteur</a></li>
+                        <li><a href="../../Consulting.php">Consulting</a></li>
+                        <li><a href="../../Extra-Staff.php">Extra Staff</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">

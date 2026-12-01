@@ -1,0 +1,7 @@
+; .ovhconfig — configuration OVH pour Armoni Solutions
+; Force PHP 8.3 et l'environnement de production.
+app.engine=php
+app.engine.version=8.3
+http.firewall=none
+environment=production
+container.image=stable

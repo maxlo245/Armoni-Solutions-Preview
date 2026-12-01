@@ -1230,6 +1230,22 @@ body.dark-theme .pdf-preview-image {
     padding: 10px;
 }
 
+.pdf-preview-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 130px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
 
 
 
@@ -2672,6 +2688,7 @@ body.light-theme .nav a.active::after {
     padding: 10px 16px;
     border-radius: 8px;
     transition: all 0.2s ease;
+    text-decoration: none;
 }
 
 .nav-dropdown-toggle:hover {
@@ -4443,7 +4460,7 @@ html {
 
 /* THÈME SOMBRE */
 body.dark-theme .consulting-img {
-    filter: brightness(0) invert(1) !important;
+    filter: contrast(1.05) !important;   /* couleur conservée (plus de grayscale) */
     opacity: 0.9;
 }
 
@@ -4628,8 +4645,681 @@ html {
     font-weight: bold;
 }
 
+/* =========================================================
+   REFONTE VISUELLE — 13/11/2026
+   Menu en boutons, actions de cartes, images consulting,
+   silhouettes noir/blanc, bouton Instagram compact.
+   ========================================================= */
+
+/* --- 1. Menu du haut : de vrais boutons ------------------- */
+.desktop-nav { gap: 12px; }
+
+.desktop-nav > a.nav-link,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease, transform 0.25s ease;
+}
+
+.desktop-nav > a.nav-link::after,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle::after {
+    display: none !important;
+    width: 0 !important;
+}
+
+.desktop-nav > a.nav-link:hover,
+.desktop-nav > a.nav-link:focus-visible,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle:hover,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle:focus-visible,
+.desktop-nav > a.nav-link.active,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary) !important;
+    transform: translateY(-1px);
+}
+
+body.dark-theme .desktop-nav > a.nav-link:hover,
+body.dark-theme .desktop-nav > a.nav-link:focus-visible,
+body.dark-theme .desktop-nav > a.nav-link.active,
+body.dark-theme .desktop-nav > .nav-dropdown > .nav-dropdown-toggle:hover,
+body.dark-theme .desktop-nav > .nav-dropdown > .nav-dropdown-toggle:focus-visible,
+body.dark-theme .desktop-nav > .nav-dropdown > .nav-dropdown-toggle.active {
+    color: #0a0a0a !important;
+}
+
+.desktop-nav .dropdown-chevron { opacity: 0.75; }
+
+/* --- 2. Actions "Consulter la carte" / "Consulter les photos" en bouton --- */
+.card-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--text-primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.traiteur-feature-item:hover .card-action-btn,
+.card-action-btn:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+}
+
+.pdf-card-action,
+.gallery-card-action {
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --- 3. Textes des cartes lisibles en thème sombre -------- */
+body.dark-theme .pdf-card-title,
+body.dark-theme .pdf-card-subtitle,
+body.dark-theme .gallery-card-title,
+body.dark-theme .gallery-card-subtitle {
+    color: var(--text-primary) !important;
+}
+
+body.dark-theme .pdf-card,
+body.dark-theme .gallery-card {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+/* --- 4. Visuel d'illustration de la galerie --------------- */
+.gallery-card-image-container {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1.2rem;
+    border-radius: 6px;
+}
+
+.gallery-card-single-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- 5. Images de la catégorie Consulting : dimensions --- */
+.consulting-images-wrapper {
+    gap: 24px;
+    margin: 24px 0 32px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.consulting-image-main,
+.consulting-image-secondary {
+    flex: 0 1 300px;
+    max-width: 300px;
+    min-width: 0;
+    margin-left: 0 !important;
+    order: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.consulting-img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 10px;
+    background: var(--bg-secondary);
+}
+
+/* --- 6. Silhouettes noir/blanc lisibles sur fond sombre --- */
+body.dark-theme .salle-bg-image,
+body.dark-theme .tarif-section.cuisine-section .section-bg-image,
+body.dark-theme .service-title-image {
+    filter: invert(1) grayscale(1) contrast(1.02);
+    mix-blend-mode: screen;
+}
+
+/* --- 7. Fonds sombres garantis ---------------------------- */
+body.dark-theme { background-color: #0a0a0a; }
+body.dark-theme .main-content,
+body.dark-theme .content-layout,
+body.dark-theme .services-content,
+body.dark-theme .service-section { background-color: transparent; }
+
+/* --- 8. Bouton Instagram compact (page contact) ----------- */
+.instagram-link--compact {
+    padding: 9px 16px;
+    font-size: 0.74rem;
+    gap: 8px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+}
+
+.instagram-link--compact svg {
+    width: 15px;
+    height: 15px;
+}
+/* --- 9. Corrections du 13/11/2026 (2e passe) -------------- */
+.desktop-nav > a.nav-link,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle { white-space: nowrap; }
+
+/* Silhouettes : inverser sans tout blanchir, fond noir neutralisé */
+body.dark-theme .salle-bg-image,
+body.dark-theme .tarif-section.cuisine-section .section-bg-image,
+body.dark-theme .service-title-image {
+    filter: invert(1) grayscale(1) contrast(1.02) !important;
+    mix-blend-mode: screen;
+}
+
+body.dark-theme .consulting-image-main,
+body.dark-theme .consulting-image-secondary,
+body.dark-theme .consulting-img { background-color: transparent; }
+
+/* En-tête consulting : titre au-dessus, visuels en dessous */
+.service-header.consulting-header { flex-wrap: wrap; }
+.consulting-images-wrapper { flex-basis: 100%; }
+/* --- 10. Visuels Consulting : deux photos encadrées ------ */
+.consulting-visuals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;   /* chaque cadre épouse la hauteur de sa photo (plus de vide en bas) */
+    gap: 24px;
+    margin: 8px 0 36px;
+}
+
+.consulting-figure {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.consulting-img {
+    width: 100%;
+    height: auto;          /* taille d'origine : plus de hauteur imposée */
+    object-fit: contain;   /* image entière, sans recadrage */
+    padding: 0 !important;
+    background: transparent !important;
+    display: block;
+    filter: contrast(1.05) !important;   /* couleur d'origine, plus de noir et blanc */
+    mix-blend-mode: normal !important;
+    transition: transform 0.4s ease;
+}
+
+.consulting-figure:hover .consulting-img { transform: scale(1.03); }
+
+@media (max-width: 760px) {
+    .consulting-visuals { grid-template-columns: 1fr; gap: 16px; }
+    .consulting-img { height: auto; }
+}
+/* --- 11. Respiration sous la photo de la galerie ---------- */
+.gallery-card-image-container { margin-bottom: 1.25rem !important; }
+.gallery-card-info { margin-top: 0 !important; }
+
+/* =========================================================
+   CORRECTIONS DU 13/11/2026 (3e passe)
+   1. Menu : plus aucun chevauchement logo / boutons
+   2. Carte traiteur : le visuel factice bloqué est retiré
+   ========================================================= */
+
+/* --- 1. Séparation garantie logo / navigation -------------- */
+.header-content {
+    gap: 24px;
+}
+
+.header-content > .logo {
+    flex: 0 0 auto;
+}
+
+.desktop-nav {
+    min-width: 0;
+}
+
+/* Le bouton actif ne doit plus déborder vers la gauche du logo */
+.desktop-nav > a.nav-link.active,
+.desktop-nav > .nav-dropdown > .nav-dropdown-toggle.active {
+    flex-shrink: 0;
+}
+
+/* Sous 1400px, les pastilles se resserrent pour tenir à côté du logo */
+@media (max-width: 1400px) {
+    .desktop-nav {
+        gap: 8px;
+    }
+
+    .desktop-nav > a.nav-link,
+    .desktop-nav > .nav-dropdown > .nav-dropdown-toggle {
+        padding: 9px 14px;
+        font-size: 0.74rem;
+        letter-spacing: 0.04em;
+    }
+
+    .theme-toggle-container {
+        margin-left: 8px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .desktop-nav > a.nav-link,
+    .desktop-nav > .nav-dropdown > .nav-dropdown-toggle {
+        padding: 8px 11px;
+        font-size: 0.7rem;
+    }
+}
+
+/* --- 2. Carte traiteur : suppression du faux aperçu -------- */
+.pdf-card-preview {
+    display: none !important;
+}
+
+.pdf-card-inner {
+    padding: 1.4rem 1.5rem;
+}
+
+.pdf-card-action {
+    margin-top: 1.1rem;
+}
+
+/* La carte PDF devient une carte compacte : titre + bouton */
+.pdf-card-header {
+    align-items: center;
+    margin-bottom: 0;
+}
 
 
+/* --- 3. Icône PDF lisible en thème sombre ------------------ */
+body.dark-theme .pdf-card-icon svg,
+body.dark-theme .pdf-card-icon svg path {
+    fill: currentColor;
+}
 
+.pdf-card-icon {
+    color: var(--text-primary);
+}
 
+/* --- 4. Sous 1280px : menu burger (les pastilles ne tiennent plus) --- */
+@media (max-width: 1279px) {
+    .desktop-nav {
+        display: none !important;
+    }
 
+    .mobile-menu-btn {
+        display: inline-flex !important;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .header-content {
+        gap: 16px;
+    }
+
+    .theme-toggle-container {
+        margin-left: auto;
+    }
+}
+
+/* --- 12. Photos Consulting : couleur d'origine, jamais inversées ---------- */
+body.dark-theme .consulting-img,
+body.dark-theme .consulting-figure .consulting-img {
+    filter: contrast(1.05) !important;
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+}
+
+/* =========================================================
+   VISUELS EXTRA STAFF — silhouettes grises/blanches visibles
+   Le grand visuel décoratif n'est plus masqué sous 1400 px ;
+   le petit visuel du titre est renforcé pour rester lisible.
+   ========================================================= */
+
+/* 1. Réafficher le visuel décoratif sur les écrans intermédiaires */
+@media (max-width: 1399px) and (min-width: 1024px) {
+    body.dark-theme .tarif-section.salle-section .salle-bg-image,
+    body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+        display: block !important;
+        right: 0 !important;
+        width: 300px !important;
+        height: 460px !important;
+        opacity: 0.45 !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+    }
+}
+
+/* 2. Taille et contraste du visuel décoratif en grand écran */
+body.dark-theme .tarif-section.salle-section .salle-bg-image {
+    width: 400px !important;
+    height: 500px !important;
+    opacity: 0.55 !important;
+    filter: invert(1) grayscale(1) contrast(1.05) !important;
+    mix-blend-mode: screen;
+}
+
+body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+    width: 400px !important;
+    height: 500px !important;
+    opacity: 0.5 !important;
+    filter: invert(1) grayscale(1) contrast(2.2) brightness(1.25) !important;
+    mix-blend-mode: screen;
+}
+
+/* 3. Le visuel à côté du titre : silhouette blanche bien lisible */
+.service-title-image {
+    width: 170px !important;
+    height: auto !important;
+    max-height: 220px;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: invert(1) grayscale(1) contrast(2.1) brightness(1.2) !important;
+    mix-blend-mode: screen;
+}
+
+/* Le visuel du titre : même spécificité que la règle du thème, mais après elle */
+body.dark-theme .service-title-image,
+body.dark-theme .service-title-group .service-title-image {
+    filter: invert(1) grayscale(1) contrast(2.1) brightness(1.25) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.95 !important;
+}
+
+/* --- 14. Correction des filtres de silhouettes --- */
+/* Image sur fond blanc (serveur.webp) : invert seul laisse le fond noir,
+   que le mode screen rend transparent. brightness(0) blanchissait tout. */
+body.dark-theme .tarif-section.salle-section .salle-bg-image {
+    filter: invert(1) grayscale(1) contrast(1.1) !important;
+    opacity: 0.5 !important;
+}
+
+/* Tracé fin du chef : inversion + contraste pour rester visible */
+body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+    filter: invert(1) grayscale(1) contrast(2.2) !important;
+    opacity: 0.45 !important;
+}
+
+/* Vignette du titre : équipe en blanc sur fond transparent */
+body.dark-theme .service-title-image,
+body.dark-theme .service-title-group .service-title-image {
+    filter: invert(1) grayscale(1) contrast(1.15) !important;
+    mix-blend-mode: screen !important;
+    opacity: 0.9 !important;
+    width: 220px !important;
+}
+
+/* --- 15. Silhouette de fond : derrière le texte, sans le gêner --- */
+body.dark-theme .tarif-section.salle-section .salle-bg-image,
+body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+    right: -30px !important;
+    top: 42% !important;
+    width: 340px !important;
+    height: 420px !important;
+    z-index: 0 !important;
+}
+
+body.dark-theme .tarif-section.salle-section .tarif-section-content,
+body.dark-theme .tarif-section.cuisine-section .tarif-section-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   LOGO LISIBLE + SURVOL INSTAGRAM CONTRASTÉ
+   ========================================================= */
+
+/* 1. Logo : jamais écrasé, blanc pur, entièrement dans l'en-tête */
+.logo {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center;
+}
+
+.logo img {
+    width: auto !important;
+    height: 72px !important;
+    max-height: none !important;
+    object-fit: contain;
+    /* couleurs d'origine : anneau doré conservé */
+}
+
+.header {
+    min-height: 88px;
+}
+
+.header-content {
+    height: 100%;
+    align-items: center;
+}
+
+@media (min-width: 1400px) {
+    .logo img {
+        height: 108px !important;
+    }
+
+    .header {
+        min-height: 124px;
+    }
+}
+
+/* 2. Bouton Instagram : le survol reste lisible
+      clair = texte noir sur fond blanc · sombre = texte blanc sur fond noir */
+.instagram-link::before {
+    display: none !important;
+}
+
+.instagram-link:hover,
+.instagram-link:focus-visible {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+
+.instagram-link:hover svg,
+.instagram-link:focus-visible svg {
+    fill: #000000 !important;
+}
+
+body.dark-theme .instagram-link:hover,
+body.dark-theme .instagram-link:focus-visible {
+    background: #0a0a0a !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.dark-theme .instagram-link:hover svg,
+body.dark-theme .instagram-link:focus-visible svg {
+    fill: #ffffff !important;
+}
+
+/* =========================================================
+   SILHOUETTE DU SERVEUR (salle extra staff / cuisine)
+   Blanche, pleine, et aucun élément ni texte ne la traverse.
+   ========================================================= */
+body.dark-theme .tarif-section.salle-section .salle-bg-image,
+body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+    display: block !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 320px !important;
+    height: 440px !important;
+    opacity: 1 !important;
+    background-size: contain !important;
+    background-position: right center !important;
+    background-repeat: no-repeat !important;
+    filter: invert(1) !important;
+    mix-blend-mode: screen !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+}
+
+/* Les cartes de tarif s'arrêtent avant la silhouette */
+body.dark-theme .tarif-section.salle-section .tarif-items,
+body.dark-theme .tarif-section.cuisine-section .tarif-items {
+    max-width: calc(100% - 360px) !important;
+}
+
+/* Le titre non plus ne passe pas dessous */
+body.dark-theme .tarif-section.salle-section .tarif-section-header,
+body.dark-theme .tarif-section.cuisine-section .tarif-section-header {
+    max-width: calc(100% - 360px) !important;
+}
+
+/* Sur écran étroit : la silhouette repasse sous le contenu, en filigrane */
+@media (max-width: 1023px) {
+    body.dark-theme .tarif-section.salle-section .salle-bg-image,
+    body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+        width: 220px !important;
+        height: 300px !important;
+        opacity: 0.35 !important;
+        z-index: 0 !important;
+    }
+
+    body.dark-theme .tarif-section.salle-section .tarif-items,
+    body.dark-theme .tarif-section.cuisine-section .tarif-items,
+    body.dark-theme .tarif-section.salle-section .tarif-section-header,
+    body.dark-theme .tarif-section.cuisine-section .tarif-section-header {
+        max-width: 100% !important;
+    }
+}
+
+/* =========================================================
+   Correctif 19/11/2026 — le visuel de titre débordait à 360 px
+   ========================================================= */
+@media (max-width: 767px) {
+    .service-title-image,
+    .service-title-group .service-title-image,
+    body.dark-theme .service-title-image,
+    body.dark-theme .service-title-group .service-title-image {
+        width: 120px !important;
+        height: auto !important;
+        max-width: 34vw !important;
+        max-height: 140px !important;
+        display: block !important;
+        margin: 14px 0 0 12px !important;
+        object-fit: contain !important;
+    }
+}
+
+/* =========================================================
+   Correctif 19/11/2026 — très petits écrans (320 px)
+   ========================================================= */
+@media (max-width: 359px) {
+    .container,
+    .contact-container,
+    .contact-content,
+    .contact-grid,
+    .legal-container,
+    .page-container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .contact-info,
+    .contact-form,
+    .contact-form-container,
+    .contact-details,
+    .contact-item,
+    .legal-content,
+    .page-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+    .legal-content ul,
+    .legal-content ol,
+    .page-content ul,
+    .page-content ol {
+        padding-left: 18px !important;
+        margin-left: 0 !important;
+    }
+    .legal-content strong,
+    .legal-content p,
+    .legal-content li,
+    .contact-info p {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Très petits écrans : les longues chaînes (e-mails) ne débordent plus */
+@media (max-width: 359px) {
+    body {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+}
+
+/* =========================================================
+   Correctif 19/11/2026 — menu en pastilles trop large
+   (le lien « Mon compte » faisait chevaucher le menu et le logo
+   entre 1280 et 1599 px)
+   ========================================================= */
+@media (min-width: 1280px) and (max-width: 1599px) {
+    .header .container,
+    .header > div {
+        gap: 12px !important;
+    }
+    .header nav,
+    header nav {
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+        margin-left: auto !important;
+    }
+    .nav-link,
+    .nav-dropdown-toggle {
+        font-size: 13px !important;
+        padding: 9px 13px !important;
+        letter-spacing: .02em !important;
+        white-space: nowrap !important;
+    }
+    .contact-link {
+        font-size: 13px !important;
+        padding: 9px 14px !important;
+        white-space: nowrap !important;
+    }
+    .logo img {
+        height: 58px !important;
+    }
+    .header {
+        min-height: 86px !important;
+    }
+    .theme-toggle,
+    .theme-toggle-slider {
+        transform: scale(.92) !important;
+    }
+}
+
+/* Grands écrans : le menu centré passait sous le logo (>= 1600 px) */
+@media (min-width: 1600px) {
+    .nav.desktop-nav,
+    header nav {
+        gap: 26px !important;
+        left: calc(50% + 12px) !important;
+    }
+    .nav-link,
+    .nav-dropdown-toggle,
+    .contact-link {
+        font-size: 15px !important;
+        padding: 10px 18px !important;
+    }
+}

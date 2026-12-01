@@ -492,7 +492,7 @@ class ServiceSalleForm {
         notification.className = `notification notification-${type}`;
         notification.innerHTML = `
             <div class="notification-content">
-                <span class="notification-message">${message}</span>
+                <span class="notification-message"></span>
                 <button class="notification-close" aria-label="Fermer la notification">&times;</button>
             </div>
         `;
