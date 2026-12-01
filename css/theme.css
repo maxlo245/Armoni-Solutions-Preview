@@ -5323,3 +5323,23 @@ body.dark-theme .tarif-section.cuisine-section .tarif-section-header {
         padding: 10px 18px !important;
     }
 }
+
+
+/* Image cuisine - Thème clair */
+body:not(.dark-theme) .tarif-section.cuisine-section .section-bg-image {
+    background-image: url('../images/Illustrations/chef-white-white.png') !important;
+    filter: none !important;
+    opacity: 1;
+}
+
+/* Image cuisine - Thème sombre */
+body.dark-theme .tarif-section.cuisine-section .section-bg-image {
+    background-image: url('../images/Illustrations/chef-white-black.png') !important;
+    background-size: 150% !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible;
+}
