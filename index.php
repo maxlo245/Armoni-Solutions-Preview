@@ -596,6 +596,25 @@ $services = [
                 <h2><?php echo htmlspecialchars($services[2]['title']); ?></h2>
             </div>
 
+            <!-- Illustrations Extra Staff (versions blanches) -->
+            <div class="staff-illustrations">
+
+                <!-- Équipe -->
+                <img
+                    src="images/Illustrations/white_winners.png"
+                    alt="Équipe Armoni Solutions"
+                    class="staff-image staff-team"
+                >
+
+                <!-- Engrenages -->
+                <img
+                    src="images/Illustrations/png-transparent-business-process-computer-icons-consultant-industry-business-service-people-black-thumbnail.png"
+                    alt="Organisation Extra Staff"
+                    class="staff-image staff-gears"
+                >
+
+            </div>
+
         </div>
     </div>
 

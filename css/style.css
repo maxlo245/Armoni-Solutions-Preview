@@ -439,6 +439,30 @@ a {
     letter-spacing: -0.5px;
 }
 
+/* Illustrations Extra Staff : cadrées pour ne pas écraser le titre */
+.staff-illustrations {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.staff-image {
+    height: 110px;
+    width: auto;
+    max-width: 34vw;
+    object-fit: contain;
+}
+
+@media (max-width: 640px) {
+    .service-title-group {
+        flex-wrap: wrap;
+    }
+
+    .staff-image {
+        height: 80px;
+    }
+}
+
 .service-description {
     margin: 30px 0;
     color: var(--dark);
