@@ -32,7 +32,7 @@ if (isset($_SESSION['form_data'])) {
     <div class="container">
         <div class="header-content">
             <a href="../../index.php" class="logo" onclick="scrollToTop()">
-                <img src="../../images/svg/logo-armoni.svg" alt="Armoni Logo">
+                <img src="../../images/logo-armoni.png" alt="Armoni Logo">
             </a>
 
             <!-- Navigation Desktop -->

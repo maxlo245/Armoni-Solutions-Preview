@@ -71,7 +71,7 @@ footer.compte-foot a:hover{color:var(--gold)}
 <body>
 <header class="compte-top">
   <a class="brand" href="<?= e($home) ?>">
-    <img src="../images/svg/logo-armoni-carre.svg" alt="Armoni Solutions">
+    <img src="../images/logo-armoni.png" alt="Armoni Solutions">
     <span>Espace client</span>
   </a>
   <nav>

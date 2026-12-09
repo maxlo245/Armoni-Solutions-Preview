@@ -68,7 +68,7 @@ $serviceType = 'Service en salle';
     <div class="container">
         <div class="header-content">
             <a href="../../index.php" class="logo">
-                <img src="../../images/svg/logo-armoni.svg" alt="Armoni Logo">
+                <img src="../../images/logo-armoni.png" alt="Armoni Logo">
             </a>
             <!-- Navigation Desktop -->
 <nav class="nav desktop-nav">

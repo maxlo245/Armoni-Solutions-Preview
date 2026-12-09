@@ -172,7 +172,7 @@ $services = [
     <div class="container">
         <div class="header-content">
             <a href="index.php" class="logo">
-                <img src="images/svg/logo-armoni-carre.svg" alt="Armoni Solutions">
+                <img src="images/logo-armoni.png" alt="Armoni Solutions">
             </a>
 
             <!-- Navigation Desktop -->
@@ -407,7 +407,7 @@ $services = [
         <!-- Logo à droite -->
         <div class="hero-visual">
             <div class="logo-armoni-hero">
-                <img src="images/svg/logo-armoni.svg" alt="Armoni Solutions">
+                <img src="images/logo-armoni.png" alt="Armoni Solutions">
             </div>
         </div>
     </div>
