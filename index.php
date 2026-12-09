@@ -596,39 +596,6 @@ $services = [
                 <h2><?php echo htmlspecialchars($services[2]['title']); ?></h2>
             </div>
 
-            <!-- Illustrations Extra Staff -->
-            <div class="staff-illustrations">
-
-                <!-- Équipe - Thème clair -->
-                <img
-                    src="images/Illustrations/64-646995_winners-chapel-hospitality-unit-hd-png-download.png"
-                    alt="Équipe Armoni Solutions"
-                    class="staff-image staff-team staff-light"
-                >
-
-                <!-- Équipe - Thème sombre -->
-                <img
-                    src="images/Illustrations/white_winners.png"
-                    alt="Équipe Armoni Solutions"
-                    class="staff-image staff-team staff-dark"
-                >
-
-                <!-- Engrenages - Thème clair -->
-                <img
-                    src="images/Illustrations/transparent-business-process-computer-icons-consultant-industry-black.png"
-                    alt="Organisation Extra Staff"
-                    class="staff-image staff-gears staff-light"
-                >
-
-                <!-- Engrenages - Thème sombre -->
-                <img
-                    src="images/Illustrations/png-transparent-business-process-computer-icons-consultant-industry-business-service-people-black-thumbnail.png"
-                    alt="Organisation Extra Staff"
-                    class="staff-image staff-gears staff-dark"
-                >
-
-            </div>
-
         </div>
     </div>
 
